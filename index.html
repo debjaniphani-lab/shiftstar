@@ -2,2624 +2,1353 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f97316" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ShiftStar" />
-  <title>ShiftStar — Offline 7 cm × 6 cm Roster &amp; Vector PDF</title>
-  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fff7ed'/%3E%3Cpolygon points='50,8 61.8,34.8 91,37.8 69,57.4 75.3,86 50,70.8 24.7,86 31,57.4 9,37.8 38.2,34.8' fill='%23f97316' stroke='%23ea580c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
-  <link id="manifest-link" rel="manifest" href="" />
-
+  <title>ShiftStar — Offline Shift Card</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff7ed'/%3E%3Cpolygon points='32,6 39.8,22.2 57.6,24.6 44.6,37 47.8,54.8 32,46.2 16.2,54.8 19.4,37 6.4,24.6 24.2,22.2' fill='%23f97316' stroke='%23ea580c' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --brand: #f97316;
-      --brand-dark: #ea580c;
-      --brand-soft: #fff7ed;
-      --brand-border: #fed7aa;
+      --muted: #64748b;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-soft: #fff7ed;
       --blue: #1d4ed8;
       --green: #15803d;
-      --green-bg: #dcfce7;
-      --green-border: #86efac;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
-      --sat-accent: #6d28d9;
-      --sat-soft: #f5f3ff;
-      --radius: 14px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --radius: 12px;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
+      padding-bottom: 48px;
     }
-
-    .app-shell {
-      max-width: 1120px;
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 16px 16px 48px;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 4px 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .brand-subtitle {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .status-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-    }
-
-    .badge.saved {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-      color: #166534;
-    }
-
-    .badge.offline-ready {
-      background: var(--brand-soft);
-      border-color: var(--brand-border);
-      color: var(--brand-dark);
-    }
-
-    /* Reminder Banner */
-    .reminder-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      border: 1px solid #fdba74;
-      border-radius: var(--radius);
-      padding: 13px 18px;
-      margin-bottom: 14px;
-    }
-
-    .reminder-banner.due-soon {
-      background: linear-gradient(135deg, #fef2f2 0%, #ffedd5 100%);
-      border-color: #f97316;
-    }
-
-    .reminder-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-      color: #9a3412;
-    }
-
-    .reminder-desc {
-      font-size: 0.83rem;
-      color: #7c2d12;
-      margin-top: 2px;
-    }
-
-    /* Local Profile Card */
-    .profile-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .profile-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .profile-head-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .profile-head-note {
-      font-size: 0.78rem;
-      color: var(--text-subtle);
-    }
-
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .profile-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-stack label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .field-stack input {
-      width: 100%;
-    }
-
-    .profile-toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 4px;
+      flex-wrap: wrap;
     }
-
-    .profile-toggle-label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    /* Pill Switch */
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: #cbd5e1;
-      transition: 0.2s;
-      border-radius: 999px;
-    }
-
-    .slider::before {
-      position: absolute;
-      content: "";
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #ffffff;
-      transition: 0.2s;
-      border-radius: 50%;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
-
-    .switch input:checked + .slider {
-      background-color: var(--brand);
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(20px);
-    }
-
-    /* Buttons */
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: 9px;
-      padding: 8px 13px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .star-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border: 1px solid #fed7aa;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      flex-shrink: 0;
     }
-
-    button:hover:not(:disabled) {
-      background: var(--surface-alt);
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .offline-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
     }
-
-    button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    button.primary {
-      background: var(--brand);
-      border-color: var(--brand-dark);
-      color: #ffffff;
-    }
-
-    button.primary:hover:not(:disabled) {
-      background: var(--brand-dark);
-    }
-
-    button.blue {
-      background: var(--blue);
-      border-color: #1e40af;
-      color: #ffffff;
-    }
-
-    button.blue:hover:not(:disabled) {
-      background: #1e40af;
-    }
-
-    button.success-soft {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green);
-    }
-
-    button.success-soft:hover:not(:disabled) {
-      background: #bbf7d0;
-    }
-
-    button.danger-soft {
-      background: var(--danger-bg);
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-
-    button.danger-soft:hover:not(:disabled) {
-      background: #fee2e2;
-    }
-
-    button.sm {
-      padding: 6px 11px;
-      font-size: 0.79rem;
-    }
-
-    /* Main Grid */
-    .main-grid {
+    .container {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 12px;
       display: grid;
-      grid-template-columns: 1.2fr 0.95fr;
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
-
-    @media (max-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (min-width: 820px) {
+      .container { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
     }
-
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
     }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .panel-title {
-      margin: 0;
-      font-size: 1.03rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      color: var(--text);
-    }
-
-    .panel-sub {
-      font-size: 0.81rem;
-      color: var(--text-subtle);
-      margin-top: 3px;
-    }
-
-    .panel-actions-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Period Selector */
-    .period-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-alt);
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .period-bar label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    select, input[type="text"] {
-      font-family: inherit;
-      font-size: 0.88rem;
-      padding: 7px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    select:focus, input[type="text"]:focus {
-      outline: 2px solid rgba(249, 115, 22, 0.35);
-      border-color: var(--brand);
-    }
-
-    /* Group Sections */
-    .group-section {
-      margin-bottom: 16px;
-    }
-
-    .group-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .group-heading {
+      margin: 0 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row-grid { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(249,115,22,0.15); }
+    .profile-inputs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 9px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
     }
-
-    .group-heading.regular {
-      background: #eff6ff;
-      color: #1e3a8a;
-      border: 1px solid #bfdbfe;
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, transform 0.08s;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--orange); border-color: var(--orange-dark); color: #fff; }
+    .btn-primary:hover { background: var(--orange-dark); }
+    .btn-blue { background: var(--blue); border-color: #1e40af; color: #fff; }
+    .btn-green { background: var(--green); border-color: #166534; color: #fff; }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: var(--red); }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
 
-    .group-heading.saturday {
-      background: var(--sat-soft);
-      color: var(--sat-accent);
-      border: 1px solid #ddd6fe;
-    }
-
-    /* Shift Entry Cards */
-    .shift-entry-card {
-      border: 1px solid var(--border);
+    .reminder-bar {
+      background: var(--orange-soft);
+      border: 1px solid #fed7aa;
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 9px;
-    }
-
-    .shift-entry-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .shift-row-top {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+    .group-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin: 10px 0 6px;
+    }
+    .group-regular { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .group-saturday { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    .shift-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+    .shift-box-header {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
     }
-
-    .shift-label-tag {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .shift-index {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: rgba(15, 23, 42, 0.08);
-      color: var(--text);
-    }
-
-    .date-input-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-      max-width: 300px;
-      min-width: 200px;
-    }
-
-    .date-input {
-      width: 100%;
-      font-weight: 600;
-    }
-
-    .input-hint {
-      font-size: 0.74rem;
-      color: var(--danger);
-      font-weight: 600;
-      min-height: 15px;
-      margin-bottom: 3px;
-    }
-
-    /* Date Pills */
-    .pills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      min-height: 26px;
-    }
-
-    .empty-hint {
-      font-size: 0.78rem;
-      color: var(--text-subtle);
-      font-style: italic;
-    }
-
+    .shift-label { font-weight: 800; font-size: 0.88rem; }
+    .shift-input-row { display: flex; gap: 6px; }
+    .shift-input-row input { flex: 1; font-size: 0.85rem; padding: 6px 9px; }
+    .pills-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
     .date-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      background: #ffffff;
-      border: 1.5px solid var(--border-strong);
-      color: var(--text);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
       cursor: pointer;
       user-select: none;
-      transition: all 0.12s;
     }
-
-    .date-pill:hover {
-      border-color: var(--brand);
-    }
-
     .date-pill.verified {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green);
+      background: var(--green-soft);
+      border-color: #4ade80;
+      color: #14532d;
     }
-
-    .date-pill .check-icon {
+    .pill-del {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      font-size: 0.68rem;
-      background: #e2e8f0;
-      color: #64748b;
-    }
-
-    .date-pill.verified .check-icon {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .date-pill .del-x {
+      background: rgba(15,23,42,0.1);
+      font-size: 0.7rem;
+      line-height: 1;
       margin-left: 2px;
-      padding: 0 4px;
-      border-radius: 50%;
-      font-size: 0.82rem;
-      line-height: 1.2;
-      color: var(--text-subtle);
     }
+    .pill-del:hover { background: #ef4444; color: #fff; }
 
-    .date-pill .del-x:hover {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    /* 7cm x 6cm Card Preview Container */
-    .card-header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .preview-stage {
+    /* 6 cm x 4.5 cm Card Preview (4:3 aspect ratio) */
+    .card-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: #eef2f6;
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 20px 12px;
-      margin-bottom: 14px;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px 8px;
       overflow-x: auto;
     }
-
-    .roster-card-wrapper {
-      transform-origin: top center;
-      transition: transform 0.15s ease;
-    }
-
-    #roster-card {
-      width: 7cm;
-      height: 6cm;
+    .ruler-note { font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .duty-card {
+      width: 6cm;
+      height: 4.5cm;
       background: #ffffff;
-      border: 1.2pt solid #1e293b;
-      box-sizing: border-box;
+      border: 1.5px solid #1d4ed8;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #0f172a;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 12px rgba(15,23,42,0.1);
+      flex-shrink: 0;
     }
-
-    .rc-header {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2.5pt 5pt;
-      background: #0f172a;
-      color: #ffffff;
-      border-bottom: 1pt solid #0f172a;
-      flex-shrink: 0;
-      gap: 4pt;
+      padding: 3px 6px;
+      border-bottom: 1.2px solid #1d4ed8;
+      background: #ffffff;
+      min-height: 20px;
     }
-
-    .rc-header-left {
-      display: flex;
-      align-items: center;
-      gap: 3pt;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .rc-title {
-      font-size: 7.2pt;
+    .card-id {
+      font-size: 10.5pt;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 62%;
     }
-
-    .rc-period {
-      font-size: 7pt;
-      font-weight: 700;
-      background: #f97316;
-      color: #ffffff;
-      padding: 0.8pt 4pt;
-      border-radius: 2pt;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
+    .card-months {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-left: auto;
+      white-space: nowrap;
     }
-
-    .rc-body {
+    .card-table {
       flex: 1;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      width: 100%;
     }
-
-    .rc-sat-subheader {
-      background: #ede9fe;
-      color: #5b21b6;
-      font-size: 5.5pt;
+    .card-group-bar {
+      font-size: 8.5pt;
       font-weight: 800;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 1pt 5pt;
-      border-top: 0.8pt solid #8b5cf6;
-      border-bottom: 0.6pt solid #c4b5fd;
-      flex-shrink: 0;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      background: #fef3c7;
+      border-bottom: 1px dotted #1d4ed8;
+      padding: 1px 6px;
+      text-align: left;
     }
-
-    .rc-row {
+    .card-row {
       flex: 1;
-      display: flex;
-      align-items: stretch;
-      border-bottom: 0.6pt solid #94a3b8;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      border-bottom: 1px dotted #1d4ed8;
       min-height: 0;
     }
-
-    .rc-row:last-child {
-      border-bottom: none;
-    }
-
-    .rc-shift-cell {
-      width: 2.15cm;
-      flex-shrink: 0;
+    .card-row:last-child { border-bottom: none; }
+    .card-shift-cell {
+      padding: 1px 5px;
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #0f172a;
       display: flex;
       align-items: center;
-      padding: 1pt 4pt;
-      font-size: 6.8pt;
-      font-weight: 700;
-      border-right: 0.7pt solid #64748b;
-      line-height: 1.1;
+      border-right: 1px dotted #1d4ed8;
+      white-space: nowrap;
     }
-
-    .rc-dates-cell {
-      flex: 1;
+    .card-dates-cell {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-width: 0;
     }
-
-    .rc-month-subrow {
+    .card-subrow {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 3pt;
-      padding: 0.5pt 4pt;
-      font-size: 6.4pt;
-      line-height: 1.1;
-      overflow: hidden;
-    }
-
-    .rc-month-subrow.has-divider {
-      border-bottom: 0.85pt dotted #1d4ed8;
-    }
-
-    .rc-month-code {
+      padding: 1px 5px;
+      font-size: 10.5pt;
       font-weight: 800;
-      color: #1d4ed8;
-      font-size: 6pt;
-      min-width: 15pt;
-      flex-shrink: 0;
-    }
-
-    .rc-date-list {
-      font-weight: 600;
       color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .rc-empty-card {
+    .card-subrow + .card-subrow { border-top: 1px dotted #1d4ed8; }
+    .m-code { color: #1d4ed8; margin-right: 4px; font-weight: 800; }
+    .empty-card-msg {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 10pt;
-      font-size: 7pt;
+      font-size: 9.5pt;
       color: #64748b;
-    }
-
-    /* Export Actions */
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 0.9fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .card-actions {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .backup-divider {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      margin-top: 4px;
-    }
-
-    .backup-options {
-      margin-bottom: 8px;
-      font-size: 0.79rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .backup-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    /* History Log */
-    .history-panel {
-      margin-top: 18px;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 360px;
-      overflow-y: auto;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px;
     }
 
     .history-item {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      background: #fafafa;
-    }
-
-    .history-item-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .history-ts {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
       font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text);
     }
-
-    .history-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .history-chip {
-      font-size: 0.74rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Setup Instructions */
-    details.pwa-details {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    details.pwa-details summary {
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .pwa-steps {
-      margin: 10px 0 0;
-      padding-left: 18px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .pwa-steps li {
-      margin-bottom: 6px;
-    }
-
-    .code-inline {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: #0f172a;
-    }
-
-    .sw-code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      overflow-x: auto;
-      margin-top: 8px;
-      white-space: pre;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
       background: #0f172a;
-      color: #ffffff;
-      padding: 10px 15px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 9999;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      display: none;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
     }
-
-    /* Exact 7cm x 6cm Print Styles */
-    @page {
-      size: 7cm 6cm;
-      margin: 0;
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 360px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
 
     @media print {
-      html, body {
-        width: 7cm;
-        height: 6cm;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        overflow: hidden !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      body * {
-        visibility: hidden !important;
-      }
-
-      #roster-card, #roster-card * {
-        visibility: visible !important;
-      }
-
-      #roster-card {
+      @page { size: 6cm 4.5cm; margin: 0; }
+      body * { visibility: hidden !important; }
+      #dutyCard, #dutyCard * { visibility: visible !important; }
+      #dutyCard {
         position: fixed !important;
         left: 0 !important;
         top: 0 !important;
-        width: 7cm !important;
-        height: 6cm !important;
-        margin: 0 !important;
+        width: 6cm !important;
+        height: 4.5cm !important;
         box-shadow: none !important;
-        border: 1pt solid #0f172a !important;
+        margin: 0 !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="ShiftStar Orange Star Logo">
-          <rect width="100" height="100" rx="22" fill="#fff7ed" stroke="#fed7aa" stroke-width="3" />
-          <polygon points="50,10 61.8,35.8 90,38.8 68.5,57.8 74.8,85.5 50,70.6 25.2,85.5 31.5,57.8 10,38.8 38.2,35.8"
-                   fill="#f97316" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" />
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="star-badge" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="orangeStarGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fb923c"/>
+              <stop offset="55%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,5 40.2,21.8 58.7,24.4 45.3,37.3 48.5,55.7 32,46.9 15.5,55.7 18.7,37.3 5.3,24.4 23.8,21.8"
+                   fill="url(#orangeStarGrad)" stroke="#c2410c" stroke-width="2.2" stroke-linejoin="round"/>
         </svg>
-        <div>
-          <h1 class="brand-title">ShiftStar</h1>
-          <div class="brand-subtitle" id="header-profile-subtitle">Offline 7 cm × 6 cm Roster &amp; Vector PDF</div>
-        </div>
       </div>
-
-      <div class="status-badges">
-        <span class="badge saved" id="save-status">● Saved Offline</span>
-        <span class="badge offline-ready" id="sw-status">PWA Ready</span>
-        <span class="badge" id="total-count-badge">0 Dates</span>
-      </div>
-    </header>
-
-    <!-- Smart 5th / 6th Non-Sunday Reminder Banner -->
-    <section class="reminder-banner" id="reminder-banner" aria-live="polite">
       <div>
-        <div class="reminder-title" id="reminder-title">Next Monthly Submission Reminder</div>
-        <div class="reminder-desc" id="reminder-desc">5th of the month (shifts to Monday the 6th if the 5th is a Sunday).</div>
+        <h1>ShiftStar</h1>
+        <div class="brand-sub" id="headerSub">Offline Shift Card &amp; Tracker</div>
       </div>
-      <button type="button" class="primary" id="download-ics-btn">Download .ics Reminder</button>
-    </section>
+    </div>
+    <span class="offline-pill" id="offlineBadge">100% Offline Ready</span>
+  </div>
+</header>
 
-    <!-- Local Persistent Profile Card -->
-    <section class="profile-card" aria-label="Local Device Profile">
-      <div class="profile-head">
-        <span class="profile-head-title">Local Profile (Saved Automatically on This Device)</span>
-        <span class="profile-head-note">Protected from date resets</span>
+<main class="container">
+  <!-- LEFT COLUMN: PROFILE, MONTHS & SHIFT ENTRY -->
+  <section style="display:flex;flex-direction:column;gap:14px;">
+
+    <!-- Local-Only Profile -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Local Profile (Saved on This Device Only)</span>
       </div>
-      <div class="profile-grid">
-        <div class="field-stack">
-          <label for="profile-name-input">Name</label>
-          <input type="text" id="profile-name-input" placeholder="Enter your name" autocomplete="off" />
-        </div>
-        <div class="field-stack">
-          <label for="profile-id-input">ID / Number</label>
-          <input type="text" id="profile-id-input" placeholder="Enter ID / Number" autocomplete="off" />
-        </div>
+      <div class="profile-inputs">
+        <input type="text" id="profileName" placeholder="Your Name (e.g. Debjani)" autocomplete="off" />
+        <input type="text" id="profileId" placeholder="ID / Number (e.g. 5371)" autocomplete="off" />
       </div>
-      <div class="profile-toggle-row">
-        <label class="profile-toggle-label" for="show-profile-toggle">Show Name &amp; ID on Card / PDF</label>
-        <label class="switch">
-          <input type="checkbox" id="show-profile-toggle" />
-          <span class="slider"></span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Main Two-Column Workspace -->
-    <div class="main-grid">
-      <!-- Left Column: Shift Date Entry & Boss Verification -->
-      <section class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">Shift Dates Entry (day/month)</h2>
-            <div class="panel-sub">Type dates as <strong>day/month</strong> (e.g. 7/12 or 7/12, 15/12, 4/1) and press <strong>Add</strong> or <strong>Enter</strong>. Tap any saved date pill to toggle <strong>Boss Verified (✓)</strong>.</div>
-          </div>
-          <div class="panel-actions-top">
-            <button type="button" class="success-soft sm" id="clear-verified-btn" disabled>Clear Verified Dates (0)</button>
-            <button type="button" class="danger-soft sm" id="reset-dates-btn" disabled>Reset Active Dates</button>
-          </div>
-        </div>
-
-        <!-- Two-Month Period Selector -->
-        <div class="period-bar">
-          <label for="month1-select">Period:</label>
-          <select id="month1-select" aria-label="First Month"></select>
-          <span style="font-weight:800; color:var(--text-muted);">–</span>
-          <select id="month2-select" aria-label="Second Month"></select>
-          <button type="button" class="sm" id="auto-detect-period-btn" style="margin-left:auto;">Auto-Match</button>
-        </div>
-
-        <!-- Regular Shifts Section -->
-        <div class="group-section">
-          <div class="group-heading regular">
-            <span>Regular</span>
-            <span>4 Shifts</span>
-          </div>
-          <div id="regular-shifts-container"></div>
-        </div>
-
-        <!-- Saturday Shifts Section -->
-        <div class="group-section">
-          <div class="group-heading saturday">
-            <span>Saturday</span>
-            <span>2 Shifts</span>
-          </div>
-          <div id="saturday-shifts-container"></div>
-        </div>
-      </section>
-
-      <!-- Right Column: 7cm x 6cm Roster Card Preview & Offline Export -->
-      <aside class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">7 cm × 6 cm Roster Card</h2>
-            <div class="panel-sub">Empty months, empty shifts, and unused Saturday header auto-hide.</div>
-          </div>
-          <div class="card-header-controls">
-            <select id="zoom-select" aria-label="Card Preview Zoom">
-              <option value="1">100% Zoom</option>
-              <option value="1.2">120% Zoom</option>
-              <option value="1.32">132% Zoom</option>
-              <option value="1.45">145% Zoom</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="preview-stage">
-          <div class="roster-card-wrapper" id="card-wrapper">
-            <div id="roster-card" role="region" aria-label="7cm by 6cm Shift Roster Card"></div>
-          </div>
-        </div>
-
-        <!-- Offline Vector PDF & Print Actions -->
-        <div class="card-actions">
-          <button type="button" class="blue" id="download-pdf-btn">Download PDF (7×6 cm)</button>
-          <button type="button" class="primary" id="share-pdf-btn">Share PDF</button>
-          <button type="button" id="print-card-btn">Print</button>
-        </div>
-
-        <!-- Offline JSON Backup / Restore -->
-        <div class="backup-divider">
-          <div class="backup-options">
-            <input type="checkbox" id="include-profile-backup" checked />
-            <label for="include-profile-backup" style="cursor:pointer;">Include saved Name &amp; ID in JSON backup</label>
-          </div>
-          <div class="backup-row">
-            <button type="button" id="export-json-btn">Export Backup (.json)</button>
-            <button type="button" id="import-json-btn">Import Backup (.json)</button>
-            <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;" />
-          </div>
-        </div>
-      </aside>
+      <label class="checkbox-label">
+        <input type="checkbox" id="showProfileOnCard" />
+        Show Name &amp; ID on Card / PDF
+      </label>
     </div>
 
-    <!-- Verified History Log -->
-    <section class="panel history-panel">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Verified History Log</h2>
-          <div class="panel-sub">Permanent timestamped archive of boss-verified dates cleared from the active card.</div>
-        </div>
-        <span class="badge" id="history-count-badge">0 Archived Batches</span>
+    <!-- 5th / 6th Non-Sunday Reminder -->
+    <div class="reminder-bar">
+      <div>
+        <strong style="color:#9a3412;">Next Update Reminder:</strong>
+        <span id="nextReminderText" style="font-weight:700;color:#7c2d12;"></span>
       </div>
-      <div class="history-list" id="history-list"></div>
-    </section>
+      <button type="button" class="btn btn-sm" id="downloadIcsBtn">📅 Add .ics Alert</button>
+    </div>
 
-    <!-- GitHub Pages & Offline PWA Setup Instructions -->
-    <details class="pwa-details">
-      <summary>Offline PWA &amp; GitHub Pages Setup Instructions (Zero-Dependency)</summary>
-      <ol class="pwa-steps">
-        <li>Create a GitHub repository and upload this file named <span class="code-inline">index.html</span> to the root of your <span class="code-inline">main</span> branch.</li>
-        <li>Go to <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <span class="code-inline">main</span> and <span class="code-inline">/ (root)</span>, and click <strong>Save</strong>.</li>
-        <li>Open your GitHub Pages URL once while online so the inline Service Worker caches the app for full offline use, then choose <strong>Add to Home Screen</strong> on mobile or <strong>Install App</strong> on desktop.</li>
-        <li>Optional standalone <span class="code-inline">sw.js</span> file content if you want a separate service worker file alongside <span class="code-inline">index.html</span>:
-          <div class="sw-code-box" id="sw-code-preview"></div>
-        </li>
-      </ol>
-    </details>
+    <!-- Month Window Selector -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Two-Month Window</span>
+        <div class="row-grid">
+          <button type="button" class="btn btn-sm" id="prevMonthBtn">← Prev</button>
+          <button type="button" class="btn btn-sm" id="nextMonthBtn">Next →</button>
+        </div>
+      </div>
+      <div class="row-grid">
+        <select id="month1Select" aria-label="First Month"></select>
+        <span style="font-weight:800;color:var(--muted);">–</span>
+        <select id="month2Select" aria-label="Second Month"></select>
+        <span style="font-size:0.76rem;color:var(--muted);margin-left:auto;">Switching months never deletes entries</span>
+      </div>
+    </div>
+
+    <!-- Shift Entry Groups -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Enter Shift Dates (e.g. 2/12, 7/12)</span>
+        <button type="button" class="btn btn-danger btn-sm" id="clearVerifiedBtn">Clear Boss-Verified (<span id="verifiedCount">0</span>)</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:0.78rem;color:var(--muted);">
+        Type <strong>day/month</strong> (like <code>7/12</code>) and press Enter or <strong>Add</strong>. Tap a saved date pill to toggle <strong>Boss Verified (✓)</strong>.
+      </p>
+      <div id="shiftsEditorContainer"></div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT COLUMN: 6 cm x 4.5 cm CARD PREVIEW, PDF & BACKUP -->
+  <section style="display:flex;flex-direction:column;gap:14px;">
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>6 cm × 4.5 cm Card Preview (4:3)</span>
+      </div>
+      <div class="card-stage">
+        <div class="ruler-note">Actual Size: 6.0 cm × 4.5 cm (Empty shifts &amp; months omitted)</div>
+        <div class="duty-card" id="dutyCard"></div>
+      </div>
+
+      <div class="row-grid" style="margin-top:12px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="downloadPdfBtn">⬇ Download PDF</button>
+        <button type="button" class="btn btn-blue" style="flex:1;" id="sharePdfBtn">📤 Share PDF</button>
+        <button type="button" class="btn" id="printCardBtn">🖨 Print</button>
+      </div>
+    </div>
+
+    <!-- Boss-Verified History Log -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Boss-Verified &amp; Cleared History (<span id="historyCount">0</span>)</span>
+        <button type="button" class="btn btn-sm" id="toggleHistoryBtn">Show</button>
+      </div>
+      <div id="historyDrawer" style="display:none;max-height:220px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- Offline Backup & GitHub PWA Helper -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Offline Backup &amp; GitHub PWA Files</span>
+      </div>
+      <div class="row-grid">
+        <button type="button" class="btn btn-sm" id="exportJsonBtn">Export Backup (.json)</button>
+        <button type="button" class="btn btn-sm" id="importJsonBtn">Import Backup (.json)</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+        <button type="button" class="btn btn-sm" id="downloadPwaFilesBtn">Download sw.js &amp; manifest.json</button>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 8px;font-size:1rem;">Confirm Clear</h3>
+    <p id="confirmText" style="margin:0 0 14px;font-size:0.86rem;color:#334155;"></p>
+    <div class="row-grid" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-sm" id="confirmCancelBtn">Cancel</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirmOkBtn">Yes, Clear Verified</button>
+    </div>
   </div>
+</div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast"></div>
 
-  <script>
-    (function () {
-      "use strict";
+<script>
+(function() {
+  'use strict';
 
-      /* =====================================================================
-         1. CONSTANTS & SHIFT DEFINITIONS
-      ===================================================================== */
-      var PROFILE_STORAGE_KEY = "shiftstar_local_profile_v1";
-      var ROSTER_STORAGE_KEY = "shiftstar_roster_data_v1";
+  const STORAGE_KEY = 'shiftstar_offline_v1';
+  const MONTHS = [
+    { num: 1, code: 'JAN', name: 'January' },
+    { num: 2, code: 'FEB', name: 'February' },
+    { num: 3, code: 'MAR', name: 'March' },
+    { num: 4, code: 'APR', name: 'April' },
+    { num: 5, code: 'MAY', name: 'May' },
+    { num: 6, code: 'JUN', name: 'June' },
+    { num: 7, code: 'JUL', name: 'July' },
+    { num: 8, code: 'AUG', name: 'August' },
+    { num: 9, code: 'SEP', name: 'September' },
+    { num: 10, code: 'OCT', name: 'October' },
+    { num: 11, code: 'NOV', name: 'November' },
+    { num: 12, code: 'DEC', name: 'December' }
+  ];
 
-      var MONTHS = [
-        "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
-        "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"
-      ];
+  // Analogous (homologous) yet distinct pastel palette for consecutive rows
+  const SHIFT_DEFS = [
+    { id: 'r1', group: 'Regular',  label: '7–2.30 pm',   bg: '#fef9c3', rgb: [0.996, 0.976, 0.765] }, // Warm Buttercream
+    { id: 'r2', group: 'Regular',  label: '7.30–3.00 pm',bg: '#dcfce7', rgb: [0.863, 0.988, 0.906] }, // Pale Sage
+    { id: 'r3', group: 'Regular',  label: '8–3.30 pm',   bg: '#e0f2fe', rgb: [0.878, 0.949, 0.996] }, // Misty Sky
+    { id: 'r4', group: 'Regular',  label: '8.30–4.00 pm',bg: '#e0e7ff', rgb: [0.878, 0.906, 1.000] }, // Soft Periwinkle
+    { id: 's1', group: 'Saturday', label: '8–3.00 pm',   bg: '#ffedd5', rgb: [1.000, 0.929, 0.835] }, // Soft Apricot
+    { id: 's2', group: 'Saturday', label: '8.30–3.30 pm',bg: '#f3e8ff', rgb: [0.953, 0.910, 1.000] }  // Gentle Lavender
+  ];
 
-      var MONTH_FULL = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-      ];
+  const now = new Date();
+  const curMonth = now.getMonth() + 1;
+  const nextMonth = curMonth === 12 ? 1 : curMonth + 1;
 
-      var SHIFTS = [
-        {
-          id: "reg_1",
-          group: "Regular",
-          label: "7–2.30 pm",
-          pastelBg: "#eff6ff",
-          pastelRgb: [239, 246, 255]
-        },
-        {
-          id: "reg_2",
-          group: "Regular",
-          label: "7.30–3.00 pm",
-          pastelBg: "#f0fdf4",
-          pastelRgb: [240, 253, 244]
-        },
-        {
-          id: "reg_3",
-          group: "Regular",
-          label: "8–3.30 pm",
-          pastelBg: "#fffbeb",
-          pastelRgb: [255, 251, 235]
-        },
-        {
-          id: "reg_4",
-          group: "Regular",
-          label: "8.30–4.00 pm",
-          pastelBg: "#fff1f2",
-          pastelRgb: [255, 241, 242]
-        },
-        {
-          id: "sat_1",
-          group: "Saturday",
-          label: "8–3.00 pm",
-          pastelBg: "#f5f3ff",
-          pastelRgb: [245, 243, 255]
-        },
-        {
-          id: "sat_2",
-          group: "Saturday",
-          label: "8.30–3.30 pm",
-          pastelBg: "#fdf4ff",
-          pastelRgb: [253, 244, 255]
-        }
-      ];
+  let state = {
+    profile: { name: '', id: '', showOnCard: true },
+    month1: curMonth,
+    month2: nextMonth,
+    entries: { r1: [], r2: [], r3: [], r4: [], s1: [], s2: [] },
+    history: []
+  };
 
-      /* =====================================================================
-         2. PERSISTENT PROFILE & ROSTER STORAGE
-      ===================================================================== */
-      function uid() {
-        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-      }
-
-      function loadProfile() {
-        try {
-          var raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-          if (!raw) {
-            return { name: "", idNumber: "", showOnCard: true };
-          }
-          var parsed = JSON.parse(raw);
-          return {
-            name: typeof parsed.name === "string" ? parsed.name : "",
-            idNumber: typeof parsed.idNumber === "string" ? parsed.idNumber : "",
-            showOnCard: typeof parsed.showOnCard === "boolean" ? parsed.showOnCard : true
-          };
-        } catch (e) {
-          return { name: "", idNumber: "", showOnCard: true };
-        }
-      }
-
-      var profile = loadProfile();
-
-      function saveProfile() {
-        try {
-          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-          pulseSaveIndicator();
-        } catch (e) {
-          showToast("Warning: Local storage quota exceeded.");
-        }
-      }
-
-      function getDefaultPeriod() {
-        var now = new Date();
-        var m1 = now.getMonth();
-        var m2 = (m1 + 1) % 12;
-        return { month1: m1, month2: m2 };
-      }
-
-      function createDefaultRosterState() {
-        var period = getDefaultPeriod();
-        var entries = {};
-        var drafts = {};
-        for (var i = 0; i < SHIFTS.length; i++) {
-          entries[SHIFTS[i].id] = [];
-          drafts[SHIFTS[i].id] = "";
-        }
-        return {
-          version: 1,
-          appName: "ShiftStar",
-          month1: period.month1,
-          month2: period.month2,
-          zoom: 1.2,
-          entries: entries,
-          drafts: drafts,
-          history: []
-        };
-      }
-
-      function loadRosterState() {
-        try {
-          var raw = localStorage.getItem(ROSTER_STORAGE_KEY);
-          if (!raw) return createDefaultRosterState();
-          var parsed = JSON.parse(raw);
-          var base = createDefaultRosterState();
-          base.month1 = typeof parsed.month1 === "number" ? parsed.month1 : base.month1;
-          base.month2 = typeof parsed.month2 === "number" ? parsed.month2 : base.month2;
-          base.zoom = typeof parsed.zoom === "number" ? parsed.zoom : 1.2;
-          if (parsed.entries && typeof parsed.entries === "object") {
-            for (var i = 0; i < SHIFTS.length; i++) {
-              var sid = SHIFTS[i].id;
-              if (Array.isArray(parsed.entries[sid])) {
-                base.entries[sid] = parsed.entries[sid].map(function (item) {
-                  return {
-                    id: item.id || uid(),
-                    day: Number(item.day),
-                    month: Number(item.month),
-                    verified: Boolean(item.verified),
-                    addedAt: item.addedAt || new Date().toISOString()
-                  };
-                });
-              }
-            }
-          }
-          if (parsed.drafts && typeof parsed.drafts === "object") {
-            for (var j = 0; j < SHIFTS.length; j++) {
-              var dsid = SHIFTS[j].id;
-              if (typeof parsed.drafts[dsid] === "string") {
-                base.drafts[dsid] = parsed.drafts[dsid];
-              }
-            }
-          }
-          if (Array.isArray(parsed.history)) {
-            base.history = parsed.history;
-          }
-          return base;
-        } catch (e) {
-          return createDefaultRosterState();
-        }
-      }
-
-      var state = loadRosterState();
-
-      function pulseSaveIndicator() {
-        var badge = document.getElementById("save-status");
-        if (badge) {
-          var t = new Date();
-          var hh = String(t.getHours()).padStart(2, "0");
-          var mm = String(t.getMinutes()).padStart(2, "0");
-          var ss = String(t.getSeconds()).padStart(2, "0");
-          badge.textContent = "● Saved (" + hh + ":" + mm + ":" + ss + ")";
-        }
-      }
-
-      function saveRosterState() {
-        try {
-          localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(state));
-          pulseSaveIndicator();
-        } catch (e) {
-          showToast("Warning: Local storage quota exceeded.");
-        }
-      }
-
-      function showToast(msg) {
-        var el = document.getElementById("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(function () {
-          el.classList.remove("show");
-        }, 2800);
-      }
-
-      function getFormattedProfileDisplay() {
-        var parts = [];
-        if (profile.name.trim()) parts.push(profile.name.trim());
-        if (profile.idNumber.trim()) parts.push(profile.idNumber.trim());
-        return parts.join(" • ");
-      }
-
-      function getCardHeaderTitle() {
-        if (!profile.showOnCard) return "SHIFT ROSTER";
-        var combined = [profile.name.trim(), profile.idNumber.trim()].filter(Boolean).join(" ");
-        return combined ? combined.toUpperCase() : "SHIFT ROSTER";
-      }
-
-      function syncProfileUI() {
-        var nameInput = document.getElementById("profile-name-input");
-        var idInput = document.getElementById("profile-id-input");
-        var toggle = document.getElementById("show-profile-toggle");
-        var subtitleEl = document.getElementById("header-profile-subtitle");
-
-        nameInput.value = profile.name;
-        idInput.value = profile.idNumber;
-        toggle.checked = profile.showOnCard;
-
-        var display = getFormattedProfileDisplay();
-        subtitleEl.textContent = display || "Offline 7 cm × 6 cm Roster & Vector PDF";
-      }
-
-      function initProfileListeners() {
-        var nameInput = document.getElementById("profile-name-input");
-        var idInput = document.getElementById("profile-id-input");
-        var toggle = document.getElementById("show-profile-toggle");
-        var subtitleEl = document.getElementById("header-profile-subtitle");
-
-        nameInput.addEventListener("input", function () {
-          profile.name = nameInput.value;
-          saveProfile();
-          subtitleEl.textContent = getFormattedProfileDisplay() || "Offline 7 cm × 6 cm Roster & Vector PDF";
-          renderCard();
-        });
-
-        idInput.addEventListener("input", function () {
-          profile.idNumber = idInput.value;
-          saveProfile();
-          subtitleEl.textContent = getFormattedProfileDisplay() || "Offline 7 cm × 6 cm Roster & Vector PDF";
-          renderCard();
-        });
-
-        toggle.addEventListener("change", function () {
-          profile.showOnCard = toggle.checked;
-          saveProfile();
-          renderCard();
-        });
-      }
-
-      /* =====================================================================
-         3. DATE PARSING & VALIDATION
-      ===================================================================== */
-      function maxDaysInMonth(monthIdx) {
-        var days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-        return days[monthIdx] || 31;
-      }
-
-      function parseDateToken(token) {
-        var clean = token.trim();
-        if (!clean) return null;
-        var m = clean.match(/^(\d{1,2})\s*[\/\-]\s*(\d{1,2})(?:\s*[\/\-]\s*\d{2,4})?$/);
-        if (!m) {
-          return { error: "Use day/month format (e.g., 10/12)" };
-        }
-        var day = parseInt(m[1], 10);
-        var month = parseInt(m[2], 10);
-        if (month < 1 || month > 12) {
-          return { error: 'Invalid month "' + month + '" (use 1–12)' };
-        }
-        var maxD = maxDaysInMonth(month - 1);
-        if (day < 1 || day > maxD) {
-          return { error: "Invalid day " + day + " for " + MONTHS[month - 1] };
-        }
-        return { day: day, month: month };
-      }
-
-      function getActivePeriodMonths() {
-        if (state.month1 === state.month2) {
-          return [state.month1 + 1];
-        }
-        return [state.month1 + 1, state.month2 + 1];
-      }
-
-      function addDatesFromInput(shiftId, rawText, keepTrailing) {
-        var parts = rawText.split(/[\s,;]+/);
-        var lastPart = keepTrailing ? parts.pop() : "";
-        var addedCount = 0;
-        var errorMsg = "";
-
-        parts.forEach(function (part) {
-          if (!part.trim()) return;
-          var parsed = parseDateToken(part);
-          if (!parsed) return;
-          if (parsed.error) {
-            errorMsg = parsed.error;
-            return;
-          }
-          var exists = state.entries[shiftId].some(function (e) {
-            return e.day === parsed.day && e.month === parsed.month;
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.profile = Object.assign({ name: '', id: '', showOnCard: true }, parsed.profile || {});
+          state.month1 = Number(parsed.month1) || curMonth;
+          state.month2 = Number(parsed.month2) || nextMonth;
+          SHIFT_DEFS.forEach(s => {
+            state.entries[s.id] = Array.isArray(parsed.entries?.[s.id]) ? parsed.entries[s.id] : [];
           });
-          if (!exists) {
-            state.entries[shiftId].push({
-              id: uid(),
-              day: parsed.day,
-              month: parsed.month,
-              verified: false,
-              addedAt: new Date().toISOString()
-            });
-            addedCount++;
-          } else {
-            errorMsg = parsed.day + "/" + parsed.month + " already added";
-          }
-        });
-
-        state.drafts[shiftId] = keepTrailing ? lastPart : (errorMsg ? rawText : "");
-        saveRosterState();
-        return { addedCount: addedCount, errorMsg: errorMsg };
+          state.history = Array.isArray(parsed.history) ? parsed.history : [];
+        }
       }
+    } catch (e) {}
+  }
 
-      function commitAllDrafts() {
-        var changed = false;
-        SHIFTS.forEach(function (s) {
-          var draft = (state.drafts[s.id] || "").trim();
-          if (draft) {
-            var res = addDatesFromInput(s.id, draft, false);
-            if (res.addedCount > 0) changed = true;
-          }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function getMonthCode(mNum) {
+    const m = MONTHS.find(x => x.num === Number(mNum));
+    return m ? m.code : '';
+  }
+
+  // Parse input tokens like "7/12", "2/12, 8/12", or "15" (defaults to month1)
+  function parseDateTokens(rawStr) {
+    const parts = rawStr.split(/[,;\s]+/).map(s => s.trim()).filter(Boolean);
+    const results = [];
+    for (const p of parts) {
+      const match = p.match(/^(\d{1,2})(?:[\/\-](\d{1,2}))?$/);
+      if (!match) continue;
+      const day = parseInt(match[1], 10);
+      const month = match[2] ? parseInt(match[2], 10) : state.month1;
+      if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
+        results.push({ day, month });
+      }
+    }
+    return results;
+  }
+
+  function addDatesToShift(shiftId, rawStr) {
+    const parsed = parseDateTokens(rawStr);
+    if (!parsed.length) {
+      showToast('Enter dates as day/month (e.g. 7/12)');
+      return false;
+    }
+    let added = 0;
+    parsed.forEach(({ day, month }) => {
+      const exists = state.entries[shiftId].some(e => e.day === day && e.month === month);
+      if (!exists) {
+        state.entries[shiftId].push({
+          uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          day,
+          month,
+          verified: false
         });
-        if (changed) {
+        added++;
+      }
+    });
+    state.entries[shiftId].sort((a, b) => (a.month - b.month) || (a.day - b.day));
+    saveState();
+    renderAll();
+    showToast(added ? `Added ${added} date(s)` : 'Date already entered');
+    return true;
+  }
+
+  function toggleVerify(shiftId, uid) {
+    const item = state.entries[shiftId].find(e => e.uid === uid);
+    if (!item) return;
+    item.verified = !item.verified;
+    saveState();
+    renderAll();
+    showToast(item.verified ? `Marked ${item.day} ${getMonthCode(item.month)} Boss Verified ✓` : 'Unmarked');
+  }
+
+  function deleteSingleEntry(shiftId, uid) {
+    state.entries[shiftId] = state.entries[shiftId].filter(e => e.uid !== uid);
+    saveState();
+    renderAll();
+  }
+
+  function countVerified() {
+    let c = 0;
+    SHIFT_DEFS.forEach(s => {
+      state.entries[s.id].forEach(e => { if (e.verified) c++; });
+    });
+    return c;
+  }
+
+  function clearVerifiedEntries() {
+    const count = countVerified();
+    if (!count) {
+      showToast('Tap date pills first to mark them Boss Verified (✓)');
+      return;
+    }
+    const modal = document.getElementById('confirmModal');
+    document.getElementById('confirmText').textContent =
+      `Move ${count} boss-verified date(s) off the active card into your Verified History log?`;
+    modal.style.display = 'flex';
+  }
+
+  function executeClearVerified() {
+    const stamp = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    SHIFT_DEFS.forEach(s => {
+      const kept = [];
+      state.entries[s.id].forEach(e => {
+        if (e.verified) {
+          state.history.unshift({
+            uid: e.uid,
+            shiftId: s.id,
+            shiftLabel: s.label,
+            group: s.group,
+            day: e.day,
+            month: e.month,
+            clearedOn: stamp
+          });
+        } else {
+          kept.push(e);
+        }
+      });
+      state.entries[s.id] = kept;
+    });
+    saveState();
+    renderAll();
+    showToast('Verified dates archived & cleared from card');
+  }
+
+  function restoreFromHistory(uid) {
+    const idx = state.history.findIndex(h => h.uid === uid);
+    if (idx === -1) return;
+    const [item] = state.history.splice(idx, 1);
+    if (state.entries[item.shiftId]) {
+      state.entries[item.shiftId].push({
+        uid: item.uid,
+        day: item.day,
+        month: item.month,
+        verified: false
+      });
+      state.entries[item.shiftId].sort((a, b) => (a.month - b.month) || (a.day - b.day));
+    }
+    saveState();
+    renderAll();
+    showToast(`Restored ${item.day} ${getMonthCode(item.month)}`);
+  }
+
+  // Compute active rows & active months for Card + PDF (strictly day numbers only, no /12)
+  function getCardModel() {
+    const m1 = state.month1;
+    const m2 = state.month2;
+    const activeMonthsSet = new Set();
+    const rows = [];
+
+    SHIFT_DEFS.forEach(s => {
+      const list = state.entries[s.id] || [];
+      const m1Days = list.filter(e => e.month === m1).map(e => e.day).sort((a, b) => a - b);
+      const m2Days = (m2 !== m1) ? list.filter(e => e.month === m2).map(e => e.day).sort((a, b) => a - b) : [];
+
+      if (m1Days.length || m2Days.length) {
+        const subRows = [];
+        if (m1Days.length) {
+          activeMonthsSet.add(m1);
+          subRows.push({ monthCode: getMonthCode(m1), daysText: m1Days.join(', ') });
+        }
+        if (m2Days.length) {
+          activeMonthsSet.add(m2);
+          subRows.push({ monthCode: getMonthCode(m2), daysText: m2Days.join(', ') });
+        }
+        rows.push({
+          id: s.id,
+          group: s.group,
+          label: s.label,
+          bg: s.bg,
+          rgb: s.rgb,
+          subRows
+        });
+      }
+    });
+
+    const headerMonths = [];
+    if (activeMonthsSet.has(m1)) headerMonths.push(getMonthCode(m1));
+    if (m2 !== m1 && activeMonthsSet.has(m2)) headerMonths.push(getMonthCode(m2));
+    if (!headerMonths.length) {
+      headerMonths.push(getMonthCode(m1));
+      if (m2 !== m1) headerMonths.push(getMonthCode(m2));
+    }
+
+    const profileParts = [];
+    if (state.profile.showOnCard) {
+      if (state.profile.name.trim()) profileParts.push(state.profile.name.trim());
+      if (state.profile.id.trim()) profileParts.push(state.profile.id.trim());
+    }
+
+    return {
+      headerTitle: profileParts.join(' • '),
+      headerMonthsText: headerMonths.join(' – '),
+      rows,
+      hasSaturday: rows.some(r => r.group === 'Saturday')
+    };
+  }
+
+  function renderProfileAndMonths() {
+    document.getElementById('profileName').value = state.profile.name;
+    document.getElementById('profileId').value = state.profile.id;
+    document.getElementById('showProfileOnCard').checked = !!state.profile.showOnCard;
+
+    const sub = [state.profile.name.trim(), state.profile.id.trim()].filter(Boolean).join(' • ');
+    document.getElementById('headerSub').textContent = sub || 'Offline Shift Card & Tracker';
+
+    const m1Sel = document.getElementById('month1Select');
+    const m2Sel = document.getElementById('month2Select');
+    if (!m1Sel.options.length) {
+      MONTHS.forEach(m => {
+        m1Sel.add(new Option(`${m.code} (${m.name})`, m.num));
+        m2Sel.add(new Option(`${m.code} (${m.name})`, m.num));
+      });
+    }
+    m1Sel.value = String(state.month1);
+    m2Sel.value = String(state.month2);
+  }
+
+  function renderShiftsEditor() {
+    const container = document.getElementById('shiftsEditorContainer');
+    container.innerHTML = '';
+
+    ['Regular', 'Saturday'].forEach(groupName => {
+      const badge = document.createElement('div');
+      badge.className = `group-badge ${groupName === 'Regular' ? 'group-regular' : 'group-saturday'}`;
+      badge.textContent = groupName;
+      container.appendChild(badge);
+
+      SHIFT_DEFS.filter(s => s.group === groupName).forEach(s => {
+        const box = document.createElement('div');
+        box.className = 'shift-box';
+        box.style.backgroundColor = s.bg;
+
+        const top = document.createElement('div');
+        top.className = 'shift-box-header';
+        top.innerHTML = `<span class="shift-label">${s.label}</span>
+          <span style="font-size:0.74rem;color:#475569;font-weight:700;">${state.entries[s.id].length} date(s)</span>`;
+        box.appendChild(top);
+
+        const inputRow = document.createElement('div');
+        inputRow.className = 'shift-input-row';
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.placeholder = `e.g. 2/${state.month1}, 7/${state.month1}`;
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'btn btn-primary btn-sm';
+        addBtn.textContent = 'Add';
+
+        const commit = () => {
+          if (addDatesToShift(s.id, inp.value)) inp.value = '';
+        };
+        addBtn.addEventListener('click', commit);
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+
+        inputRow.appendChild(inp);
+        inputRow.appendChild(addBtn);
+        box.appendChild(inputRow);
+
+        const list = state.entries[s.id];
+        if (list.length) {
+          const pills = document.createElement('div');
+          pills.className = 'pills-wrap';
+          list.forEach(item => {
+            const pill = document.createElement('span');
+            pill.className = 'date-pill' + (item.verified ? ' verified' : '');
+            pill.title = 'Tap to toggle Boss Verified';
+            pill.innerHTML = `${item.verified ? '✓ ' : ''}${item.day} ${getMonthCode(item.month)}`;
+
+            const del = document.createElement('span');
+            del.className = 'pill-del';
+            del.textContent = '×';
+            del.title = 'Remove entry';
+            del.addEventListener('click', ev => {
+              ev.stopPropagation();
+              deleteSingleEntry(s.id, item.uid);
+            });
+
+            pill.addEventListener('click', () => toggleVerify(s.id, item.uid));
+            pill.appendChild(del);
+            pills.appendChild(pill);
+          });
+          box.appendChild(pills);
+        }
+
+        container.appendChild(box);
+      });
+    });
+
+    document.getElementById('verifiedCount').textContent = countVerified();
+  }
+
+  function renderCardPreview() {
+    const card = document.getElementById('dutyCard');
+    const model = getCardModel();
+
+    let html = `<div class="card-top">
+      <div class="card-id">${escapeHtml(model.headerTitle)}</div>
+      <div class="card-months">${escapeHtml(model.headerMonthsText)}</div>
+    </div>`;
+
+    if (!model.rows.length) {
+      html += `<div class="empty-card-msg">Enter shift dates to populate card</div>`;
+      card.innerHTML = html;
+      return;
+    }
+
+    html += `<div class="card-table">`;
+    let saturdayBannerShown = false;
+
+    model.rows.forEach(row => {
+      if (row.group === 'Saturday' && !saturdayBannerShown) {
+        saturdayBannerShown = true;
+        html += `<div class="card-group-bar">Saturday</div>`;
+      }
+      const subHtml = row.subRows.map(sr =>
+        `<div class="card-subrow"><span class="m-code">${sr.monthCode}</span><span>${escapeHtml(sr.daysText)}</span></div>`
+      ).join('');
+
+      html += `<div class="card-row" style="background:${row.bg};">
+        <div class="card-shift-cell">${escapeHtml(row.label)}</div>
+        <div class="card-dates-cell">${subHtml}</div>
+      </div>`;
+    });
+
+    html += `</div>`;
+    card.innerHTML = html;
+  }
+
+  function renderHistory() {
+    document.getElementById('historyCount').textContent = state.history.length;
+    const drawer = document.getElementById('historyDrawer');
+    if (!state.history.length) {
+      drawer.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:6px 0;">No cleared entries yet.</div>`;
+      return;
+    }
+    drawer.innerHTML = state.history.map(h => `
+      <div class="history-item">
+        <div>
+          <strong>${h.day} ${getMonthCode(h.month)}</strong> • ${escapeHtml(h.shiftLabel)}
+          <span style="color:var(--muted);font-size:0.74rem;">(${h.group}, cleared ${h.clearedOn})</span>
+        </div>
+        <button type="button" class="btn btn-sm" data-restore="${h.uid}">Restore</button>
+      </div>
+    `).join('');
+    drawer.querySelectorAll('[data-restore]').forEach(btn => {
+      btn.addEventListener('click', () => restoreFromHistory(btn.getAttribute('data-restore')));
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  // Zero-dependency vector PDF generator (exact 6 cm x 4.5 cm = 170.08 pt x 127.56 pt)
+  function buildVectorPdfBytes() {
+    const W = 170.08; // 6.0 cm in PDF points
+    const H = 127.56; // 4.5 cm in PDF points
+    const model = getCardModel();
+    const ops = [];
+
+    const pdfEsc = s => String(s)
+      .replace(/–/g, '-')
+      .replace(/[^\x20-\x7E]/g, '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\(/g, '\\(')
+      .replace(/\)/g, '\\)');
+
+    // Outer card border
+    ops.push('1 1 1 rg');
+    ops.push(`0 0 ${W.toFixed(2)} ${H.toFixed(2)} re f`);
+    ops.push('0.114 0.306 0.847 RG');
+    ops.push('1.2 w');
+    ops.push(`0.6 0.6 ${(W - 1.2).toFixed(2)} ${(H - 1.2).toFixed(2)} re S`);
+
+    // Top Header Bar
+    const headerH = 18;
+    const headerY = H - headerH;
+    ops.push('1 w');
+    ops.push(`0.6 ${headerY.toFixed(2)} m ${(W - 0.6).toFixed(2)} ${headerY.toFixed(2)} l S`);
+
+    if (model.headerTitle) {
+      ops.push('BT /F2 10.5 Tf 0.059 0.090 0.165 rg');
+      ops.push(`5 ${(headerY + 5).toFixed(2)} Td (${pdfEsc(model.headerTitle)}) Tj ET`);
+    }
+    const mW = model.headerMonthsText.length * 5.8;
+    ops.push('BT /F2 10.5 Tf 0.114 0.306 0.847 rg');
+    ops.push(`${Math.max(6, W - mW - 5).toFixed(2)} ${(headerY + 5).toFixed(2)} Td (${pdfEsc(model.headerMonthsText)}) Tj ET`);
+
+    if (!model.rows.length) {
+      ops.push('BT /F1 10 Tf 0.39 0.45 0.55 rg');
+      ops.push(`24 ${(headerY / 2).toFixed(2)} Td (No shift dates entered) Tj ET`);
+    } else {
+      const satBannerH = model.hasSaturday ? 11 : 0;
+      const bodyH = headerY - 0.6 - satBannerH;
+      const rowH = bodyH / model.rows.length;
+      const splitX = W * 0.42;
+      let curTop = headerY;
+      let satBannerDrawn = false;
+
+      // Auto-scale font slightly if 5-6 rows are active so 10pt+ stays crisp without clipping
+      const fontSize = model.rows.length <= 4 ? 10.5 : (model.rows.length === 5 ? 9.5 : 8.8);
+
+      model.rows.forEach((row, idx) => {
+        if (row.group === 'Saturday' && !satBannerDrawn) {
+          satBannerDrawn = true;
+          const bBottom = curTop - satBannerH;
+          ops.push('0.996 0.953 0.780 rg');
+          ops.push(`0.6 ${bBottom.toFixed(2)} ${(W - 1.2).toFixed(2)} ${satBannerH.toFixed(2)} re f`);
+          ops.push('BT /F2 8 Tf 0.573 0.251 0.055 rg');
+          ops.push(`5 ${(bBottom + 2.5).toFixed(2)} Td (SATURDAY) Tj ET`);
+          ops.push('[1.5 1.5] 0 d 0.7 w 0.114 0.306 0.847 RG');
+          ops.push(`0.6 ${bBottom.toFixed(2)} m ${(W - 0.6).toFixed(2)} ${bBottom.toFixed(2)} l S [] 0 d`);
+          curTop = bBottom;
+        }
+
+        const rBottom = curTop - rowH;
+        const [r, g, b] = row.rgb;
+
+        // Unified pastel row fill across both shift cell & date cell
+        ops.push(`${r.toFixed(3)} ${g.toFixed(3)} ${b.toFixed(3)} rg`);
+        ops.push(`0.6 ${rBottom.toFixed(2)} ${(W - 1.2).toFixed(2)} ${rowH.toFixed(2)} re f`);
+
+        // Dotted cell borders
+        ops.push('[1.5 1.5] 0 d 0.75 w 0.114 0.306 0.847 RG');
+        ops.push(`${splitX.toFixed(2)} ${rBottom.toFixed(2)} m ${splitX.toFixed(2)} ${curTop.toFixed(2)} l S`);
+        if (idx < model.rows.length - 1) {
+          ops.push(`0.6 ${rBottom.toFixed(2)} m ${(W - 0.6).toFixed(2)} ${rBottom.toFixed(2)} l S`);
+        }
+        ops.push('[] 0 d');
+
+        // Left Shift Label
+        const shiftTextY = rBottom + (rowH - fontSize) / 2 + 1.5;
+        ops.push(`BT /F2 ${fontSize} Tf 0.059 0.090 0.165 rg`);
+        ops.push(`4.5 ${shiftTextY.toFixed(2)} Td (${pdfEsc(row.label)}) Tj ET`);
+
+        // Right Month + Day Numbers Sub-rows
+        const subCount = row.subRows.length;
+        const subH = rowH / subCount;
+        row.subRows.forEach((sr, sIdx) => {
+          const sBottom = curTop - (sIdx + 1) * subH;
+          if (sIdx > 0) {
+            ops.push('[1.5 1.5] 0 d 0.7 w 0.114 0.306 0.847 RG');
+            ops.push(`${splitX.toFixed(2)} ${(sBottom + subH).toFixed(2)} m ${(W - 0.6).toFixed(2)} ${(sBottom + subH).toFixed(2)} l S [] 0 d`);
+          }
+          const subY = sBottom + (subH - fontSize) / 2 + 1.5;
+          const mX = splitX + 4.5;
+          ops.push(`BT /F2 ${fontSize} Tf 0.114 0.306 0.847 rg`);
+          ops.push(`${mX.toFixed(2)} ${subY.toFixed(2)} Td (${pdfEsc(sr.monthCode)}) Tj ET`);
+
+          const dX = mX + (sr.monthCode.length * fontSize * 0.62) + 3.5;
+          ops.push(`BT /F2 ${fontSize} Tf 0.059 0.090 0.165 rg`);
+          ops.push(`${dX.toFixed(2)} ${subY.toFixed(2)} Td (${pdfEsc(sr.daysText)}) Tj ET`);
+        });
+
+        curTop = rBottom;
+      });
+    }
+
+    const stream = ops.join('\n');
+    const objs = [
+      '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+      '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+      `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj`,
+      '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+      '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj',
+      `6 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
+    ];
+
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    objs.forEach(o => {
+      offsets.push(pdf.length);
+      pdf += o + '\n';
+    });
+    const xrefPos = pdf.length;
+    pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objs.length; i++) {
+      pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+    const bytes = new Uint8Array(pdf.length);
+    for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xff;
+    return bytes;
+  }
+
+  function getPdfFileName() {
+    const model = getCardModel();
+    const mPart = model.headerMonthsText.replace(/\s+/g, '');
+    const idPart = state.profile.id.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    return `ShiftStar_${idPart ? idPart + '_' : ''}${mPart}_6x4.5cm.pdf`;
+  }
+
+  function downloadPdf() {
+    const bytes = buildVectorPdfBytes();
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = getPdfFileName();
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast('Downloaded 6 cm × 4.5 cm PDF');
+  }
+
+  async function sharePdf() {
+    const bytes = buildVectorPdfBytes();
+    const fileName = getPdfFileName();
+    const file = new File([bytes], fileName, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'ShiftStar Duty Card' });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+    downloadPdf();
+  }
+
+  // Next 5th / 6th (Non-Sunday) reminder
+  function getNextNonSundayFifth() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let y = today.getFullYear();
+    let m = today.getMonth();
+    for (let i = 0; i < 3; i++) {
+      const candidate = new Date(y, m + i, 5);
+      if (candidate.getDay() === 0) candidate.setDate(6); // Shift Sunday 5th to Monday 6th
+      if (candidate >= today) return candidate;
+    }
+    return today;
+  }
+
+  function updateReminderBanner() {
+    const d = getNextNonSundayFifth();
+    const label = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    document.getElementById('nextReminderText').textContent = label;
+  }
+
+  function downloadIcsAlert() {
+    const d = getNextNonSundayFifth();
+    const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//ShiftStar//Offline Roster//EN',
+      'BEGIN:VEVENT',
+      `UID:shiftstar-reminder-${ymd}@local`,
+      `DTSTART;VALUE=DATE:${ymd}`,
+      'RRULE:FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR,SA;BYMONTHDAY=5,6;BYSETPOS=1',
+      'SUMMARY:ShiftStar Roster Update & Official Check',
+      'DESCRIPTION:Update new shift duty dates and verify official entries in ShiftStar.',
+      'BEGIN:VALARM',
+      'TRIGGER:PT9H',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:ShiftStar Roster Update',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ShiftStar_5th_6th_Reminder.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast('Downloaded .ics calendar alert');
+  }
+
+  // Generate Apple Touch PNG icon dynamically
+  function buildAppleTouchIcon() {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff7ed';
+      ctx.fillRect(0, 0, 180, 180);
+      ctx.beginPath();
+      const cx = 90, cy = 92, spikes = 5, outerR = 66, innerR = 29;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const angle = (Math.PI / spikes) * i - Math.PI / 2;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(25, 25, 155, 155);
+      grad.addColorStop(0, '#fb923c');
+      grad.addColorStop(1, '#ea580c');
+      ctx.fillStyle = grad;
+      ctx.fill();
+      document.getElementById('appleTouchIcon').href = c.toDataURL('image/png');
+    } catch (e) {}
+  }
+
+  // Download companion sw.js & manifest.json for GitHub Pages offline caching
+  function downloadPwaFiles() {
+    const manifestObj = {
+      name: 'ShiftStar',
+      short_name: 'ShiftStar',
+      start_url: './index.html',
+      display: 'standalone',
+      background_color: '#f8fafc',
+      theme_color: '#f97316',
+      icons: [{
+        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff7ed'/%3E%3Cpolygon points='32,6 39.8,22.2 57.6,24.6 44.6,37 47.8,54.8 32,46.2 16.2,54.8 19.4,37 6.4,24.6 24.2,22.2' fill='%23f97316'/%3E%3C/svg%3E",
+        sizes: 'any',
+        type: 'image/svg+xml'
+      }]
+    };
+    const swCode = `const CACHE = 'shiftstar-v1';
+const ASSETS = ['./', './index.html', './manifest.json'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))));
+self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));`;
+
+    const triggerDownload = (content, name, type) => {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    };
+    triggerDownload(JSON.stringify(manifestObj, null, 2), 'manifest.json', 'application/json');
+    setTimeout(() => triggerDownload(swCode, 'sw.js', 'application/javascript'), 350);
+    showToast('Downloaded manifest.json & sw.js for GitHub');
+  }
+
+  function renderAll() {
+    renderProfileAndMonths();
+    renderShiftsEditor();
+    renderCardPreview();
+    renderHistory();
+  }
+
+  // Event Bindings
+  document.getElementById('profileName').addEventListener('input', e => {
+    state.profile.name = e.target.value;
+    saveState();
+    renderProfileAndMonths();
+    renderCardPreview();
+  });
+  document.getElementById('profileId').addEventListener('input', e => {
+    state.profile.id = e.target.value;
+    saveState();
+    renderProfileAndMonths();
+    renderCardPreview();
+  });
+  document.getElementById('showProfileOnCard').addEventListener('change', e => {
+    state.profile.showOnCard = e.target.checked;
+    saveState();
+    renderCardPreview();
+  });
+
+  document.getElementById('month1Select').addEventListener('change', e => {
+    state.month1 = Number(e.target.value);
+    saveState();
+    renderAll();
+  });
+  document.getElementById('month2Select').addEventListener('change', e => {
+    state.month2 = Number(e.target.value);
+    saveState();
+    renderAll();
+  });
+  document.getElementById('prevMonthBtn').addEventListener('click', () => {
+    state.month1 = state.month1 === 1 ? 12 : state.month1 - 1;
+    state.month2 = state.month2 === 1 ? 12 : state.month2 - 1;
+    saveState();
+    renderAll();
+  });
+  document.getElementById('nextMonthBtn').addEventListener('click', () => {
+    state.month1 = state.month1 === 12 ? 1 : state.month1 + 1;
+    state.month2 = state.month2 === 12 ? 1 : state.month2 + 1;
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById('clearVerifiedBtn').addEventListener('click', clearVerifiedEntries);
+  document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+    document.getElementById('confirmModal').style.display = 'none';
+  });
+  document.getElementById('confirmOkBtn').addEventListener('click', () => {
+    document.getElementById('confirmModal').style.display = 'none';
+    executeClearVerified();
+  });
+
+  document.getElementById('downloadPdfBtn').addEventListener('click', downloadPdf);
+  document.getElementById('sharePdfBtn').addEventListener('click', sharePdf);
+  document.getElementById('printCardBtn').addEventListener('click', () => window.print());
+  document.getElementById('downloadIcsBtn').addEventListener('click', downloadIcsAlert);
+  document.getElementById('downloadPwaFilesBtn').addEventListener('click', downloadPwaFiles);
+
+  document.getElementById('toggleHistoryBtn').addEventListener('click', e => {
+    const d = document.getElementById('historyDrawer');
+    const open = d.style.display === 'none';
+    d.style.display = open ? 'block' : 'none';
+    e.target.textContent = open ? 'Hide' : 'Show';
+  });
+
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ShiftStar_Backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Backup exported');
+  });
+
+  document.getElementById('importJsonBtn').addEventListener('click', () => {
+    document.getElementById('importFileInput').click();
+  });
+  document.getElementById('importFileInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.entries) {
+          state = Object.assign(state, parsed);
+          saveState();
           renderAll();
+          showToast('Backup restored');
         }
+      } catch (err) {
+        showToast('Invalid backup file');
       }
-
-      /* =====================================================================
-         4. CARD DATA PROJECTION
-      ===================================================================== */
-      function buildCardModel() {
-        var periodMonths = getActivePeriodMonths();
-        var rows = [];
-
-        SHIFTS.forEach(function (shift) {
-          var shiftItems = state.entries[shift.id] || [];
-          var monthBuckets = [];
-
-          periodMonths.forEach(function (mNum) {
-            var matching = shiftItems
-              .filter(function (item) { return item.month === mNum; })
-              .sort(function (a, b) { return a.day - b.day; });
-
-            if (matching.length > 0) {
-              monthBuckets.push({
-                monthNum: mNum,
-                monthCode: MONTHS[mNum - 1],
-                datesText: matching.map(function (item) { return item.day + "/" + item.month; }).join(", ")
-              });
-            }
-          });
-
-          if (monthBuckets.length > 0) {
-            rows.push({
-              shift: shift,
-              monthBuckets: monthBuckets
-            });
-          }
-        });
-
-        var hasSaturdayRows = rows.some(function (r) { return r.shift.group === "Saturday"; });
-        var periodLabel = state.month1 === state.month2
-          ? MONTHS[state.month1]
-          : MONTHS[state.month1] + " – " + MONTHS[state.month2];
-
-        return {
-          headerTitle: getCardHeaderTitle(),
-          periodLabel: periodLabel,
-          rows: rows,
-          hasSaturdayRows: hasSaturdayRows
-        };
-      }
-
-      /* =====================================================================
-         5. RENDER UI
-      ===================================================================== */
-      function initMonthSelectors() {
-        var m1Sel = document.getElementById("month1-select");
-        var m2Sel = document.getElementById("month2-select");
-
-        MONTHS.forEach(function (code, idx) {
-          var opt1 = document.createElement("option");
-          opt1.value = idx;
-          opt1.textContent = code + " (" + MONTH_FULL[idx] + ")";
-          m1Sel.appendChild(opt1);
-
-          var opt2 = document.createElement("option");
-          opt2.value = idx;
-          opt2.textContent = code + " (" + MONTH_FULL[idx] + ")";
-          m2Sel.appendChild(opt2);
-        });
-
-        m1Sel.value = state.month1;
-        m2Sel.value = state.month2;
-
-        m1Sel.addEventListener("change", function () {
-          state.month1 = parseInt(m1Sel.value, 10);
-          saveRosterState();
-          renderCard();
-        });
-
-        m2Sel.addEventListener("change", function () {
-          state.month2 = parseInt(m2Sel.value, 10);
-          saveRosterState();
-          renderCard();
-        });
-      }
-
-      function renderShiftGroup(groupName, containerId) {
-        var container = document.getElementById(containerId);
-        container.innerHTML = "";
-
-        var groupShifts = SHIFTS.filter(function (s) { return s.group === groupName; });
-        groupShifts.forEach(function (shift, idx) {
-          var card = document.createElement("div");
-          card.className = "shift-entry-card";
-          card.style.backgroundColor = shift.pastelBg;
-
-          var topRow = document.createElement("div");
-          topRow.className = "shift-row-top";
-
-          var labelEl = document.createElement("div");
-          labelEl.className = "shift-label-tag";
-          labelEl.innerHTML = '<span class="shift-index">' + (idx + 1) + '</span> <span>' + shift.label + '</span>';
-
-          var inputGroup = document.createElement("div");
-          inputGroup.className = "date-input-group";
-
-          var input = document.createElement("input");
-          input.type = "text";
-          input.className = "date-input";
-          input.placeholder = "e.g. 10/12, 4/1";
-          input.value = state.drafts[shift.id] || "";
-          input.setAttribute("aria-label", shift.group + " " + shift.label + " dates");
-
-          var addBtn = document.createElement("button");
-          addBtn.type = "button";
-          addBtn.className = "sm primary";
-          addBtn.textContent = "Add";
-
-          inputGroup.appendChild(input);
-          inputGroup.appendChild(addBtn);
-          topRow.appendChild(labelEl);
-          topRow.appendChild(inputGroup);
-
-          var hintEl = document.createElement("div");
-          hintEl.className = "input-hint";
-
-          var pillsWrap = document.createElement("div");
-          pillsWrap.className = "pills-wrap";
-
-          var items = (state.entries[shift.id] || []).slice().sort(function (a, b) {
-            if (a.month !== b.month) return a.month - b.month;
-            return a.day - b.day;
-          });
-
-          if (items.length === 0) {
-            var empty = document.createElement("span");
-            empty.className = "empty-hint";
-            empty.textContent = "No dates entered";
-            pillsWrap.appendChild(empty);
-          } else {
-            items.forEach(function (item) {
-              var pill = document.createElement("span");
-              pill.className = "date-pill" + (item.verified ? " verified" : "");
-              pill.title = item.verified
-                ? "Boss Verified (tap to unverify)"
-                : "Tap to mark Boss Verified (✓)";
-
-              var check = document.createElement("span");
-              check.className = "check-icon";
-              check.textContent = "✓";
-
-              var text = document.createElement("span");
-              text.textContent = item.day + "/" + item.month + " (" + MONTHS[item.month - 1] + ")";
-
-              var del = document.createElement("span");
-              del.className = "del-x";
-              del.textContent = "×";
-              del.title = "Remove single date";
-
-              pill.addEventListener("click", function (e) {
-                if (e.target === del) return;
-                item.verified = !item.verified;
-                saveRosterState();
-                renderAll();
-              });
-
-              del.addEventListener("click", function (e) {
-                e.stopPropagation();
-                state.entries[shift.id] = state.entries[shift.id].filter(function (x) { return x.id !== item.id; });
-                saveRosterState();
-                renderAll();
-              });
-
-              pill.appendChild(check);
-              pill.appendChild(text);
-              pill.appendChild(del);
-              pillsWrap.appendChild(pill);
-            });
-          }
-
-          input.addEventListener("input", function () {
-            var val = input.value;
-            state.drafts[shift.id] = val;
-            saveRosterState();
-
-            if (/[\s,;]$/.test(val)) {
-              var res = addDatesFromInput(shift.id, val, true);
-              hintEl.textContent = res.errorMsg || "";
-              if (res.addedCount > 0) {
-                renderAll();
-                var refreshedInput = container.querySelectorAll(".date-input")[idx];
-                if (refreshedInput) refreshedInput.focus();
-              }
-            } else {
-              hintEl.textContent = "";
-            }
-          });
-
-          input.addEventListener("keydown", function (e) {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              var res = addDatesFromInput(shift.id, input.value, false);
-              if (res.errorMsg) {
-                hintEl.textContent = res.errorMsg;
-              } else {
-                renderAll();
-                var refreshedInput = container.querySelectorAll(".date-input")[idx];
-                if (refreshedInput) refreshedInput.focus();
-              }
-            }
-          });
-
-          addBtn.addEventListener("click", function () {
-            var res = addDatesFromInput(shift.id, input.value, false);
-            if (res.errorMsg) {
-              hintEl.textContent = res.errorMsg;
-            } else {
-              renderAll();
-            }
-          });
-
-          card.appendChild(topRow);
-          card.appendChild(hintEl);
-          card.appendChild(pillsWrap);
-          container.appendChild(card);
-        });
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function renderCard() {
-        var cardEl = document.getElementById("roster-card");
-        var model = buildCardModel();
-
-        var html =
-          '<div class="rc-header">' +
-            '<div class="rc-header-left">' +
-              '<svg width="11" height="11" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">' +
-                '<polygon points="50,6 62,35 94,38 70,58 77,90 50,73 23,90 30,58 6,38 38,35" fill="#f97316"/>' +
-              '</svg>' +
-              '<span class="rc-title">' + escapeHtml(model.headerTitle) + '</span>' +
-            '</div>' +
-            '<span class="rc-period">' + escapeHtml(model.periodLabel) + '</span>' +
-          '</div>' +
-          '<div class="rc-body">';
-
-        if (model.rows.length === 0) {
-          html +=
-            '<div class="rc-empty-card">' +
-              'No dates in <strong>' + escapeHtml(model.periodLabel) + '</strong> yet.<br/>' +
-              'Enter day/month dates on the left to populate this 7 cm × 6 cm card.' +
-            '</div>';
-        } else {
-          var satHeaderInserted = false;
-
-          model.rows.forEach(function (row) {
-            if (row.shift.group === "Saturday" && model.hasSaturdayRows && !satHeaderInserted) {
-              html += '<div class="rc-sat-subheader">Saturday</div>';
-              satHeaderInserted = true;
-            }
-
-            var hasTwoSubRows = row.monthBuckets.length > 1;
-            var subRowsHtml = "";
-            row.monthBuckets.forEach(function (mb, idx) {
-              var dividerClass = (hasTwoSubRows && idx === 0) ? " has-divider" : "";
-              subRowsHtml +=
-                '<div class="rc-month-subrow' + dividerClass + '">' +
-                  '<span class="rc-month-code">' + escapeHtml(mb.monthCode) + '</span>' +
-                  '<span class="rc-date-list">' + escapeHtml(mb.datesText) + '</span>' +
-                '</div>';
-            });
-
-            html +=
-              '<div class="rc-row" style="background-color:' + row.shift.pastelBg + ';">' +
-                '<div class="rc-shift-cell">' + escapeHtml(row.shift.label) + '</div>' +
-                '<div class="rc-dates-cell">' + subRowsHtml + '</div>' +
-              '</div>';
-          });
-        }
-
-        html += '</div>';
-        cardEl.innerHTML = html;
-
-        var wrapper = document.getElementById("card-wrapper");
-        wrapper.style.transform = "scale(" + state.zoom + ")";
-        wrapper.style.marginBottom = ((state.zoom - 1) * 6) + "cm";
-      }
-
-      function updateCountersAndVerification() {
-        var totalActive = 0;
-        var verifiedCount = 0;
-
-        SHIFTS.forEach(function (s) {
-          var list = state.entries[s.id] || [];
-          totalActive += list.length;
-          verifiedCount += list.filter(function (x) { return x.verified; }).length;
-        });
-
-        document.getElementById("total-count-badge").textContent =
-          totalActive + " Date" + (totalActive === 1 ? "" : "s");
-
-        var clearBtn = document.getElementById("clear-verified-btn");
-        clearBtn.textContent = "Clear Verified Dates (" + verifiedCount + ")";
-        clearBtn.disabled = verifiedCount === 0;
-
-        var resetBtn = document.getElementById("reset-dates-btn");
-        resetBtn.disabled = totalActive === 0;
-      }
-
-      function renderHistory() {
-        var listEl = document.getElementById("history-list");
-        var countBadge = document.getElementById("history-count-badge");
-        countBadge.textContent = state.history.length + " Archived Batch" + (state.history.length === 1 ? "" : "es");
-
-        if (state.history.length === 0) {
-          listEl.innerHTML = '<div class="empty-hint">No cleared batches yet. Boss-verified dates will be archived here when cleared.</div>';
-          return;
-        }
-
-        listEl.innerHTML = "";
-        state.history.forEach(function (batch, bIdx) {
-          var item = document.createElement("div");
-          item.className = "history-item";
-
-          var head = document.createElement("div");
-          head.className = "history-item-head";
-
-          var dt = new Date(batch.archivedAt);
-          var formattedTs = isNaN(dt.getTime())
-            ? batch.archivedAt
-            : dt.toLocaleString(undefined, {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-              });
-
-          var tsEl = document.createElement("div");
-          tsEl.className = "history-ts";
-          tsEl.textContent = "Verified & Cleared: " + formattedTs + " (" + batch.items.length + " date" + (batch.items.length === 1 ? "" : "s") + ")";
-
-          var restoreBtn = document.createElement("button");
-          restoreBtn.type = "button";
-          restoreBtn.className = "sm";
-          restoreBtn.textContent = "↩ Restore to Active Card";
-          restoreBtn.addEventListener("click", function () {
-            if (!confirm("Restore these archived dates back onto the active card?")) return;
-            batch.items.forEach(function (arch) {
-              var targetShift = state.entries[arch.shiftId];
-              if (targetShift) {
-                var dup = targetShift.some(function (x) { return x.day === arch.day && x.month === arch.month; });
-                if (!dup) {
-                  targetShift.push({
-                    id: uid(),
-                    day: arch.day,
-                    month: arch.month,
-                    verified: true,
-                    addedAt: arch.addedAt || new Date().toISOString()
-                  });
-                }
-              }
-            });
-            state.history.splice(bIdx, 1);
-            saveRosterState();
-            renderAll();
-            showToast("Restored archived dates to active card.");
-          });
-
-          head.appendChild(tsEl);
-          head.appendChild(restoreBtn);
-
-          var chips = document.createElement("div");
-          chips.className = "history-chips";
-          batch.items.forEach(function (arch) {
-            var chip = document.createElement("span");
-            chip.className = "history-chip";
-            var grpPrefix = arch.group === "Saturday" ? "[Sat] " : "";
-            chip.textContent = grpPrefix + arch.shiftLabel + ": " + arch.day + "/" + arch.month + " (" + MONTHS[arch.month - 1] + ")";
-            chips.appendChild(chip);
-          });
-
-          item.appendChild(head);
-          item.appendChild(chips);
-          listEl.appendChild(item);
-        });
-      }
-
-      function renderAll() {
-        renderShiftGroup("Regular", "regular-shifts-container");
-        renderShiftGroup("Saturday", "saturday-shifts-container");
-        renderCard();
-        updateCountersAndVerification();
-        renderHistory();
-      }
-
-      /* =====================================================================
-         6. TWO-STEP BOSS VERIFICATION CLEAR & PROTECTED RESET DATES
-      ===================================================================== */
-      document.getElementById("clear-verified-btn").addEventListener("click", function () {
-        var toArchive = [];
-        SHIFTS.forEach(function (shift) {
-          (state.entries[shift.id] || []).forEach(function (item) {
-            if (item.verified) {
-              toArchive.push({
-                shiftId: shift.id,
-                group: shift.group,
-                shiftLabel: shift.label,
-                day: item.day,
-                month: item.month,
-                addedAt: item.addedAt
-              });
-            }
-          });
-        });
-
-        if (toArchive.length === 0) return;
-
-        var summary = toArchive
-          .map(function (x) { return "• " + x.group + " " + x.shiftLabel + ": " + x.day + "/" + x.month + " (" + MONTHS[x.month - 1] + ")"; })
-          .join("\n");
-
-        var confirmed = confirm(
-          "Archive and clear " + toArchive.length + " Boss Verified date(s) from the active card?\n\n" +
-          summary + "\n\nYour saved Name & ID and Verified History Log will remain untouched."
-        );
-
-        if (!confirmed) return;
-
-        state.history.unshift({
-          id: uid(),
-          archivedAt: new Date().toISOString(),
-          items: toArchive
-        });
-
-        SHIFTS.forEach(function (shift) {
-          state.entries[shift.id] = (state.entries[shift.id] || []).filter(function (item) { return !item.verified; });
-        });
-
-        saveRosterState();
-        renderAll();
-        showToast("Archived " + toArchive.length + " verified date(s) to History Log.");
-      });
-
-      document.getElementById("reset-dates-btn").addEventListener("click", function () {
-        var confirmed = confirm(
-          "Reset all active dates across all shifts?\n\nYour saved Name, ID / Number, and Verified History Log will stay permanently saved."
-        );
-        if (!confirmed) return;
-
-        SHIFTS.forEach(function (shift) {
-          state.entries[shift.id] = [];
-          state.drafts[shift.id] = "";
-        });
-
-        saveRosterState();
-        renderAll();
-        showToast("All active dates cleared. Saved profile preserved.");
-      });
-
-      /* =====================================================================
-         7. AUTO-MATCH TWO-MONTH PERIOD
-      ===================================================================== */
-      document.getElementById("auto-detect-period-btn").addEventListener("click", function () {
-        var monthSet = {};
-        SHIFTS.forEach(function (s) {
-          (state.entries[s.id] || []).forEach(function (item) {
-            monthSet[item.month - 1] = true;
-          });
-        });
-        var distinctMonths = Object.keys(monthSet).map(Number).sort(function (a, b) { return a - b; });
-        if (distinctMonths.length === 0) {
-          showToast("No dates entered yet to auto-match.");
-          return;
-        }
-        if (distinctMonths.length === 1) {
-          state.month1 = distinctMonths[0];
-          state.month2 = (distinctMonths[0] + 1) % 12;
-        } else if (distinctMonths.indexOf(11) !== -1 && distinctMonths.indexOf(0) !== -1) {
-          state.month1 = 11;
-          state.month2 = 0;
-        } else {
-          state.month1 = distinctMonths[0];
-          state.month2 = distinctMonths[1];
-        }
-        document.getElementById("month1-select").value = state.month1;
-        document.getElementById("month2-select").value = state.month2;
-        saveRosterState();
-        renderCard();
-        showToast("Card period set to " + MONTHS[state.month1] + " – " + MONTHS[state.month2]);
-      });
-
-      /* =====================================================================
-         8. SMART 5TH / 6TH (NON-SUNDAY) REMINDER & OFFLINE .ICS DOWNLOAD
-      ===================================================================== */
-      function getReminderDateForMonth(year, monthIdx) {
-        var fifth = new Date(year, monthIdx, 5, 9, 0, 0);
-        if (fifth.getDay() === 0) {
-          return {
-            date: new Date(year, monthIdx, 6, 9, 0, 0),
-            shifted: true
-          };
-        }
-        return {
-          date: fifth,
-          shifted: false
-        };
-      }
-
-      function getNextUpcomingReminder() {
-        var now = new Date();
-        var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        var candidate = getReminderDateForMonth(now.getFullYear(), now.getMonth());
-        if (candidate.date < todayStart) {
-          var nextMonth = now.getMonth() + 1;
-          candidate = getReminderDateForMonth(
-            now.getFullYear() + Math.floor(nextMonth / 12),
-            nextMonth % 12
-          );
-        }
-        var diffDays = Math.round((candidate.date - todayStart) / 86400000);
-        return {
-          date: candidate.date,
-          shifted: candidate.shifted,
-          diffDays: diffDays
-        };
-      }
-
-      function updateReminderBanner() {
-        var info = getNextUpcomingReminder();
-        var banner = document.getElementById("reminder-banner");
-        var titleEl = document.getElementById("reminder-title");
-        var descEl = document.getElementById("reminder-desc");
-
-        var dateStr = info.date.toLocaleDateString(undefined, {
-          weekday: "long",
-          year: "numeric",
-          month: "short",
-          day: "numeric"
-        });
-
-        var shiftNote = info.shifted
-          ? " (shifted from Sunday the 5th to Monday the 6th)"
-          : " (5th of the month, non-Sunday)";
-
-        if (info.diffDays === 0) {
-          banner.classList.add("due-soon");
-          titleEl.textContent = "Today is Monthly Submission Day: " + dateStr;
-        } else if (info.diffDays <= 3) {
-          banner.classList.add("due-soon");
-          titleEl.textContent = "Upcoming Submission Reminder in " + info.diffDays + " day" + (info.diffDays === 1 ? "" : "s") + ": " + dateStr;
-        } else {
-          banner.classList.remove("due-soon");
-          titleEl.textContent = "Next Monthly Submission Reminder: " + dateStr + " (in " + info.diffDays + " days)";
-        }
-
-        descEl.textContent = "Rule: 5th of every month, automatically shifting to the 6th if the 5th is a Sunday" + shiftNote + ".";
-      }
-
-      document.getElementById("download-ics-btn").addEventListener("click", function () {
-        var info = getNextUpcomingReminder();
-        var d = info.date;
-        var pad = function (n) { return String(n).padStart(2, "0"); };
-        var y = d.getFullYear();
-        var m = pad(d.getMonth() + 1);
-        var day = pad(d.getDate());
-        var dtStart = y + m + day + "T090000";
-        var dtEnd = y + m + day + "T093000";
-        var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-        var profSuffix = getFormattedProfileDisplay() ? " (" + getFormattedProfileDisplay() + ")" : "";
-
-        var icsContent = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//ShiftStar//Offline Roster//EN",
-          "CALSCALE:GREGORIAN",
-          "BEGIN:VEVENT",
-          "UID:shiftstar-" + y + m + day + "@local",
-          "DTSTAMP:" + stamp,
-          "DTSTART:" + dtStart,
-          "DTEND:" + dtEnd,
-          "SUMMARY:ShiftStar Roster Submission & Verification" + profSuffix,
-          "DESCRIPTION:Monthly shift roster check on the 5th (or 6th if 5th is Sunday). Export 7cm x 6cm PDF card from ShiftStar.",
-          "BEGIN:VALARM",
-          "TRIGGER:-PT15M",
-          "ACTION:DISPLAY",
-          "DESCRIPTION:ShiftStar Roster Reminder",
-          "END:VALARM",
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        var blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "ShiftStar-Reminder-" + y + "-" + m + "-" + day + ".ics";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        showToast("Downloaded offline .ics calendar reminder.");
-      });
-
-      /* =====================================================================
-         9. ZERO-DEPENDENCY VECTOR PDF GENERATOR (EXACT 7 CM × 6 CM)
-      ===================================================================== */
-      function escapePdfText(str) {
-        return String(str)
-          .replace(/\u2013|\u2014/g, "-")
-          .replace(/[^\x20-\x7E]/g, "-")
-          .replace(/\\/g, "\\\\")
-          .replace(/\(/g, "\\(")
-          .replace(/\)/g, "\\)");
-      }
-
-      function generateVectorPdfBlob() {
-        var W = 198.43;
-        var H = 170.08;
-        var M = 2.0;
-        var cardX = M;
-        var cardY = M;
-        var cardW = W - 2 * M;
-        var cardH = H - 2 * M;
-        var headerH = 14.5;
-
-        var model = buildCardModel();
-        var cmds = [];
-
-        var rgbFill = function (r, g, b) {
-          return (r / 255).toFixed(3) + " " + (g / 255).toFixed(3) + " " + (b / 255).toFixed(3) + " rg";
-        };
-        var rgbStroke = function (r, g, b) {
-          return (r / 255).toFixed(3) + " " + (g / 255).toFixed(3) + " " + (b / 255).toFixed(3) + " RG";
-        };
-
-        cmds.push("1 1 1 rg");
-        cmds.push("0 0 " + W.toFixed(2) + " " + H.toFixed(2) + " re f");
-
-        var headY = H - M - headerH;
-        cmds.push(rgbFill(15, 23, 42));
-        cmds.push(cardX.toFixed(2) + " " + headY.toFixed(2) + " " + cardW.toFixed(2) + " " + headerH.toFixed(2) + " re f");
-
-        var cx = cardX + 7.5;
-        var cy = headY + headerH / 2;
-        var outerR = 4.3;
-        var innerR = 1.85;
-        var starPts = [];
-        for (var i = 0; i < 10; i++) {
-          var angle = (Math.PI / 2) + (i * Math.PI / 5);
-          var r = i % 2 === 0 ? outerR : innerR;
-          starPts.push({
-            x: cx + r * Math.cos(angle),
-            y: cy + r * Math.sin(angle)
-          });
-        }
-        cmds.push(rgbFill(249, 115, 22));
-        cmds.push(starPts[0].x.toFixed(2) + " " + starPts[0].y.toFixed(2) + " m");
-        for (var s = 1; s < starPts.length; s++) {
-          cmds.push(starPts[s].x.toFixed(2) + " " + starPts[s].y.toFixed(2) + " l");
-        }
-        cmds.push("h f");
-
-        cmds.push("1 1 1 rg");
-        cmds.push("BT /F2 7.2 Tf");
-        cmds.push((cardX + 14.5).toFixed(2) + " " + (headY + 4.5).toFixed(2) + " Td");
-        cmds.push("(" + escapePdfText(model.headerTitle) + ") Tj ET");
-
-        var badgeW = model.periodLabel.length * 4.3 + 8;
-        var badgeH = 10.2;
-        var badgeX = cardX + cardW - badgeW - 3.5;
-        var badgeY = headY + (headerH - badgeH) / 2;
-        cmds.push(rgbFill(249, 115, 22));
-        cmds.push(badgeX.toFixed(2) + " " + badgeY.toFixed(2) + " " + badgeW.toFixed(2) + " " + badgeH.toFixed(2) + " re f");
-        cmds.push("1 1 1 rg");
-        cmds.push("BT /F2 6.8 Tf");
-        cmds.push((badgeX + 4).toFixed(2) + " " + (badgeY + 2.6).toFixed(2) + " Td");
-        cmds.push("(" + escapePdfText(model.periodLabel) + ") Tj ET");
-
-        var bodyTop = headY;
-        var bodyBottom = cardY;
-        var bodyH = bodyTop - bodyBottom;
-
-        if (model.rows.length === 0) {
-          cmds.push(rgbFill(100, 116, 139));
-          cmds.push("BT /F1 7.2 Tf");
-          cmds.push((cardX + 18).toFixed(2) + " " + (bodyBottom + bodyH / 2).toFixed(2) + " Td");
-          cmds.push("(" + escapePdfText("No dates entered for " + model.periodLabel) + ") Tj ET");
-        } else {
-          var satSubH = model.hasSaturdayRows ? 9.5 : 0;
-          var availRowsH = bodyH - satSubH;
-          var rowH = availRowsH / model.rows.length;
-          var shiftColW = 58.0;
-          var datesColX = cardX + shiftColW;
-          var datesColW = cardW - shiftColW;
-
-          var curTop = bodyTop;
-          var satHeaderDrawn = false;
-
-          model.rows.forEach(function (row, rIdx) {
-            if (row.shift.group === "Saturday" && model.hasSaturdayRows && !satHeaderDrawn) {
-              var subBot = curTop - satSubH;
-              cmds.push(rgbFill(237, 233, 254));
-              cmds.push(cardX.toFixed(2) + " " + subBot.toFixed(2) + " " + cardW.toFixed(2) + " " + satSubH.toFixed(2) + " re f");
-
-              cmds.push(rgbStroke(139, 92, 246));
-              cmds.push("0.75 w [] 0 d");
-              cmds.push(cardX.toFixed(2) + " " + curTop.toFixed(2) + " m " + (cardX + cardW).toFixed(2) + " " + curTop.toFixed(2) + " l S");
-
-              cmds.push(rgbFill(91, 33, 182));
-              cmds.push("BT /F2 5.6 Tf");
-              cmds.push((cardX + 4).toFixed(2) + " " + (subBot + 2.7).toFixed(2) + " Td");
-              cmds.push("(" + escapePdfText("SATURDAY") + ") Tj ET");
-
-              curTop = subBot;
-              satHeaderDrawn = true;
-            }
-
-            var rowBot = curTop - rowH;
-            var pr = row.shift.pastelRgb[0];
-            var pg = row.shift.pastelRgb[1];
-            var pb = row.shift.pastelRgb[2];
-
-            cmds.push(rgbFill(pr, pg, pb));
-            cmds.push(cardX.toFixed(2) + " " + rowBot.toFixed(2) + " " + cardW.toFixed(2) + " " + rowH.toFixed(2) + " re f");
-
-            var shiftText = row.shift.label.replace(/\u2013/g, "-");
-            cmds.push(rgbFill(15, 23, 42));
-            cmds.push("BT /F2 6.8 Tf");
-            cmds.push((cardX + 3.8).toFixed(2) + " " + (rowBot + rowH / 2 - 2.3).toFixed(2) + " Td");
-            cmds.push("(" + escapePdfText(shiftText) + ") Tj ET");
-
-            cmds.push(rgbStroke(100, 116, 139));
-            cmds.push("0.65 w [] 0 d");
-            cmds.push(datesColX.toFixed(2) + " " + rowBot.toFixed(2) + " m " + datesColX.toFixed(2) + " " + curTop.toFixed(2) + " l S");
-
-            var buckets = row.monthBuckets;
-            var subH = rowH / buckets.length;
-
-            buckets.forEach(function (mb, bIdx) {
-              var sTop = curTop - bIdx * subH;
-              var sBot = sTop - subH;
-              var textBaseline = sBot + subH / 2 - 2.1;
-
-              cmds.push(rgbFill(29, 78, 216));
-              cmds.push("BT /F2 6.1 Tf");
-              cmds.push((datesColX + 3.8).toFixed(2) + " " + textBaseline.toFixed(2) + " Td");
-              cmds.push("(" + escapePdfText(mb.monthCode) + ") Tj ET");
-
-              cmds.push(rgbFill(15, 23, 42));
-              cmds.push("BT /F1 6.3 Tf");
-              cmds.push((datesColX + 20.5).toFixed(2) + " " + textBaseline.toFixed(2) + " Td");
-              cmds.push("(" + escapePdfText(mb.datesText) + ") Tj ET");
-
-              if (buckets.length > 1 && bIdx === 0) {
-                cmds.push(rgbStroke(29, 78, 216));
-                cmds.push("0.85 w [1.2 1.8] 0 d");
-                cmds.push((datesColX + 1.5).toFixed(2) + " " + sBot.toFixed(2) + " m " + (datesColX + datesColW - 1.5).toFixed(2) + " " + sBot.toFixed(2) + " l S");
-                cmds.push("[] 0 d");
-              }
-            });
-
-            if (rIdx < model.rows.length - 1) {
-              cmds.push(rgbStroke(148, 163, 184));
-              cmds.push("0.6 w [] 0 d");
-              cmds.push(cardX.toFixed(2) + " " + rowBot.toFixed(2) + " m " + (cardX + cardW).toFixed(2) + " " + rowBot.toFixed(2) + " l S");
-            }
-
-            curTop = rowBot;
-          });
-        }
-
-        cmds.push(rgbStroke(15, 23, 42));
-        cmds.push("1.1 w [] 0 d");
-        cmds.push(cardX.toFixed(2) + " " + cardY.toFixed(2) + " " + cardW.toFixed(2) + " " + cardH.toFixed(2) + " re S");
-
-        var contentStream = cmds.join("\n");
-
-        var objects = [
-          "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj",
-          "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj",
-          "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W.toFixed(2) + " " + H.toFixed(2) + "] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj",
-          "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj",
-          "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj",
-          "6 0 obj\n<< /Length " + contentStream.length + " >>\nstream\n" + contentStream + "\nendstream\nendobj"
-        ];
-
-        var pdf = "%PDF-1.4\n";
-        var offsets = [0];
-        objects.forEach(function (obj) {
-          offsets.push(pdf.length);
-          pdf += obj + "\n";
-        });
-
-        var xrefStart = pdf.length;
-        pdf += "xref\n0 " + (objects.length + 1) + "\n";
-        pdf += "0000000000 65535 f \n";
-        for (var k = 1; k <= objects.length; k++) {
-          pdf += String(offsets[k]).padStart(10, "0") + " 00000 n \n";
-        }
-        pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF";
-
-        return new Blob([pdf], { type: "application/pdf" });
-      }
-
-      function getPdfFilename() {
-        var model = buildCardModel();
-        var safePeriod = model.periodLabel.replace(/[^A-Z0-9]+/gi, "-");
-        if (profile.showOnCard) {
-          var profSlug = [profile.name.trim(), profile.idNumber.trim()]
-            .filter(Boolean)
-            .join("-")
-            .replace(/[^A-Za-z0-9]+/g, "-")
-            .replace(/^-+|-+$/g, "");
-          if (profSlug) {
-            return "ShiftStar-" + profSlug + "-" + safePeriod + ".pdf";
-          }
-        }
-        return "ShiftStar-" + safePeriod + ".pdf";
-      }
-
-      document.getElementById("download-pdf-btn").addEventListener("click", function () {
-        commitAllDrafts();
-        var blob = generateVectorPdfBlob();
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = getPdfFilename();
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-        showToast("Downloaded 7 cm × 6 cm vector PDF.");
-      });
-
-      document.getElementById("share-pdf-btn").addEventListener("click", function () {
-        commitAllDrafts();
-        var blob = generateVectorPdfBlob();
-        var fileName = getPdfFilename();
-        var file = new File([blob], fileName, { type: "application/pdf" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({
-            title: "ShiftStar Roster",
-            text: "Shift roster card (" + buildCardModel().periodLabel + ")",
-            files: [file]
-          }).catch(function () {});
-          return;
-        }
-
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-        showToast("Direct file sharing not supported on this browser — PDF downloaded.");
-      });
-
-      document.getElementById("print-card-btn").addEventListener("click", function () {
-        commitAllDrafts();
-        window.print();
-      });
-
-      /* =====================================================================
-         10. ZOOM SELECTOR
-      ===================================================================== */
-      var zoomSel = document.getElementById("zoom-select");
-      zoomSel.value = String(state.zoom);
-      zoomSel.addEventListener("change", function () {
-        state.zoom = parseFloat(zoomSel.value) || 1.2;
-        saveRosterState();
-        renderCard();
-      });
-
-      /* =====================================================================
-         11. EXPORT & IMPORT JSON BACKUP
-      ===================================================================== */
-      document.getElementById("export-json-btn").addEventListener("click", function () {
-        commitAllDrafts();
-        var includeProf = document.getElementById("include-profile-backup").checked;
-        var payload = Object.assign({}, state, {
-          profile: includeProf ? Object.assign({}, profile) : null,
-          exportedAt: new Date().toISOString()
-        });
-        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        var stamp = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = "ShiftStar-Backup-" + stamp + ".json";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        showToast(includeProf ? "Exported backup with profile info." : "Exported roster backup (profile excluded).");
-      });
-
-      var importInput = document.getElementById("import-file-input");
-      document.getElementById("import-json-btn").addEventListener("click", function () {
-        importInput.value = "";
-        importInput.click();
-      });
-
-      importInput.addEventListener("change", function () {
-        var file = importInput.files && importInput.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function () {
-          try {
-            var imported = JSON.parse(reader.result);
-            if (!imported || typeof imported !== "object" || !imported.entries) {
-              throw new Error("Invalid ShiftStar backup format");
-            }
-
-            if (imported.profile && typeof imported.profile === "object") {
-              var hasProfData = (imported.profile.name || "").trim() || (imported.profile.idNumber || "").trim();
-              if (hasProfData && confirm("This backup includes Name & ID profile info. Import profile info as well?")) {
-                profile.name = typeof imported.profile.name === "string" ? imported.profile.name : profile.name;
-                profile.idNumber = typeof imported.profile.idNumber === "string" ? imported.profile.idNumber : profile.idNumber;
-                if (typeof imported.profile.showOnCard === "boolean") {
-                  profile.showOnCard = imported.profile.showOnCard;
-                }
-                saveProfile();
-                syncProfileUI();
-              }
-            }
-
-            var mergeMode = confirm(
-              "Click OK to MERGE imported dates with your existing dates, or Cancel to REPLACE current dates with the backup."
-            );
-
-            if (!mergeMode) {
-              localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(imported));
-              state = loadRosterState();
-            } else {
-              SHIFTS.forEach(function (s) {
-                var incoming = Array.isArray(imported.entries[s.id]) ? imported.entries[s.id] : [];
-                incoming.forEach(function (item) {
-                  var exists = state.entries[s.id].some(function (x) {
-                    return x.day === Number(item.day) && x.month === Number(item.month);
-                  });
-                  if (!exists) {
-                    state.entries[s.id].push({
-                      id: uid(),
-                      day: Number(item.day),
-                      month: Number(item.month),
-                      verified: Boolean(item.verified),
-                      addedAt: item.addedAt || new Date().toISOString()
-                    });
-                  }
-                });
-              });
-              if (Array.isArray(imported.history)) {
-                var existingIds = {};
-                state.history.forEach(function (h) { existingIds[h.id] = true; });
-                imported.history.forEach(function (h) {
-                  if (!existingIds[h.id]) state.history.push(h);
-                });
-              }
-              saveRosterState();
-            }
-
-            document.getElementById("month1-select").value = state.month1;
-            document.getElementById("month2-select").value = state.month2;
-            renderAll();
-            showToast("Backup restored successfully.");
-          } catch (err) {
-            alert("Could not import backup: " + err.message);
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      /* =====================================================================
-         12. OFFLINE PWA MANIFEST, PNG HOME-SCREEN ICON & SERVICE WORKER
-      ===================================================================== */
-      function generateOrangeStarIconDataUrl(size) {
-        try {
-          var canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          var ctx = canvas.getContext("2d");
-
-          var r = size * 0.22;
-          ctx.fillStyle = "#fff7ed";
-          ctx.beginPath();
-          ctx.moveTo(r, 0);
-          ctx.lineTo(size - r, 0);
-          ctx.quadraticCurveTo(size, 0, size, r);
-          ctx.lineTo(size, size - r);
-          ctx.quadraticCurveTo(size, size, size - r, size);
-          ctx.lineTo(r, size);
-          ctx.quadraticCurveTo(0, size, 0, size - r);
-          ctx.lineTo(0, r);
-          ctx.quadraticCurveTo(0, 0, r, 0);
-          ctx.closePath();
-          ctx.fill();
-
-          var cx = size / 2;
-          var cy = size / 2;
-          var outerR = size * 0.4;
-          var innerR = size * 0.175;
-          ctx.beginPath();
-          for (var i = 0; i < 10; i++) {
-            var angle = -Math.PI / 2 + (i * Math.PI) / 5;
-            var rad = i % 2 === 0 ? outerR : innerR;
-            var x = cx + rad * Math.cos(angle);
-            var y = cy + rad * Math.sin(angle);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.closePath();
-          ctx.fillStyle = "#f97316";
-          ctx.fill();
-          ctx.lineWidth = Math.max(2, size * 0.025);
-          ctx.strokeStyle = "#ea580c";
-          ctx.lineJoin = "round";
-          ctx.stroke();
-
-          return canvas.toDataURL("image/png");
-        } catch (e) {
-          return document.getElementById("favicon-link").href;
-        }
-      }
-
-      var SW_SOURCE_CODE = [
-        "const CACHE_NAME = 'shiftstar-offline-v1';",
-        "const ASSETS = ['./', './index.html'];",
-        "",
-        "self.addEventListener('install', (event) => {",
-        "  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));",
-        "  self.skipWaiting();",
-        "});",
-        "",
-        "self.addEventListener('activate', (event) => {",
-        "  event.waitUntil(",
-        "    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))",
-        "  );",
-        "  self.clients.claim();",
-        "});",
-        "",
-        "self.addEventListener('fetch', (event) => {",
-        "  if (event.request.method !== 'GET') return;",
-        "  event.respondWith(",
-        "    caches.match(event.request).then((cached) => {",
-        "      return cached || fetch(event.request).then((response) => {",
-        "        const clone = response.clone();",
-        "        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));",
-        "        return response;",
-        "      }).catch(() => caches.match('./index.html'));",
-        "    })",
-        "  );",
-        "});"
-      ].join("\n");
-
-      function setupOfflinePwa() {
-        document.getElementById("sw-code-preview").textContent = SW_SOURCE_CODE;
-
-        var icon192 = generateOrangeStarIconDataUrl(192);
-        var icon512 = generateOrangeStarIconDataUrl(512);
-        document.getElementById("apple-touch-icon").href = icon192;
-
-        var manifestObj = {
-          name: "ShiftStar — Offline Shift Roster",
-          short_name: "ShiftStar",
-          description: "Offline shift roster tracker and 7cm x 6cm PDF card generator",
-          start_url: location.href,
-          display: "standalone",
-          background_color: "#f4f7fb",
-          theme_color: "#f97316",
-          icons: [
-            {
-              src: icon192,
-              sizes: "192x192",
-              type: "image/png",
-              purpose: "any maskable"
-            },
-            {
-              src: icon512,
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "any maskable"
-            }
-          ]
-        };
-
-        try {
-          var manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-          document.getElementById("manifest-link").href = URL.createObjectURL(manifestBlob);
-        } catch (e) {}
-
-        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-          try {
-            var swBlob = new Blob([SW_SOURCE_CODE], { type: "application/javascript" });
-            var swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).then(function () {
-              document.getElementById("sw-status").textContent = "★ Offline Ready";
-            }).catch(function () {
-              navigator.serviceWorker.register("./sw.js").then(function () {
-                document.getElementById("sw-status").textContent = "★ Offline Ready";
-              }).catch(function () {});
-            });
-          } catch (e) {}
-        }
-      }
-
-      /* =====================================================================
-         13. INITIALIZE APPLICATION
-      ===================================================================== */
-      function initApp() {
-        syncProfileUI();
-        initProfileListeners();
-        initMonthSelectors();
-        updateReminderBanner();
-        renderAll();
-        setupOfflinePwa();
-        pulseSaveIndicator();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initApp);
-      } else {
-        initApp();
-      }
-    })();
-  </script>
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // Register Service Worker if hosted over HTTP/HTTPS (GitHub Pages)
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  loadState();
+  buildAppleTouchIcon();
+  updateReminderBanner();
+  renderAll();
+})();
+</script>
 </body>
 </html>
